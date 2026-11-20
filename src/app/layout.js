@@ -20,7 +20,7 @@ export const metadata = {
     template: "%s | FS Notes",
   },
   description:
-    "Free full-stack developer notes and practice: CSS, JavaScript, SQL, React, Redux, and Node.js lessons organized day by day, plus a DSA interview roadmap, downloadable coding assignments, and mock interview questions.",
+    "Free full-stack developer notes and practice: HTML, CSS, JavaScript, SQL, React, Redux, and Node.js lessons organized day by day, plus a DSA interview roadmap, downloadable coding assignments, and mock interview questions.",
   robots: {
     index: true,
     follow: true,

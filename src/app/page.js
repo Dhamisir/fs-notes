@@ -7,7 +7,7 @@ export const metadata = {
   ...pageMetadata({
     title,
     description:
-      "Full-stack developer notes and practice: CSS, JavaScript, SQL, React, Redux, and Node.js lessons organized day by day, plus a DSA interview roadmap, downloadable coding assignments, and mock interview questions.",
+      "Full-stack developer notes and practice: HTML, CSS, JavaScript, SQL, React, Redux, and Node.js lessons organized day by day, plus a DSA interview roadmap, downloadable coding assignments, and mock interview questions.",
     path: "/",
   }),
   // Bypass the layout's title template on the homepage — this *is* the
@@ -24,6 +24,19 @@ export default function Home() {
         </div>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Link
+            href="/html"
+            className="rounded-xl border bg-card p-5 text-card-foreground shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+          >
+            <div className="text-lg font-semibold tracking-tight">HTML</div>
+            <div className="mt-1 text-sm text-muted-foreground">
+              Structure and fundamentals of web pages
+            </div>
+            <div className="mt-3 text-sm text-muted-foreground">
+              Day 1 → Day 3 complete flow
+            </div>
+          </Link>
+
           <Link
             href="/css"
             className="rounded-xl border bg-card p-5 text-card-foreground shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
