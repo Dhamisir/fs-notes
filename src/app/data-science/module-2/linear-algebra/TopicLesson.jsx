@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { Callout } from "@/components/notes/Callout";
 import { FormulaBlock } from "@/components/notes/FormulaBlock";
 import { PracticeQuestion } from "@/components/notes/PracticeQuestion";
+import { LessonExplorer } from "./LessonExplorer";
 
-export function TopicLesson({ lesson, nextTopic, weekLabel, weekPath, children }) {
+export function TopicLesson({ lesson, nextTopic, weekLabel, weekPath, exploration, children }) {
   const { title, theory, formula, comparison, example, question, answer } = lesson;
 
   return (
@@ -12,41 +12,47 @@ export function TopicLesson({ lesson, nextTopic, weekLabel, weekPath, children }
         ← {weekLabel} topics
       </Link>
       <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
-      {children ?? (
-        <>
-          <section className="space-y-3 text-base leading-relaxed" aria-label="Explanation">
-            {theory?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            {formula && <FormulaBlock formula={formula} />}
-            {comparison && (
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-left text-sm">
-                  <thead>
-                    <tr className="border-b bg-muted">
-                      <th scope="col" className="p-2">Property</th>
-                      <th scope="col" className="p-2">Dot product</th>
-                      <th scope="col" className="p-2">Cross product</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {comparison.map(([property, dotProduct, crossProduct]) => (
-                      <tr key={property} className="border-b align-top">
-                        <th scope="row" className="p-2 font-medium">{property}</th>
-                        <td className="p-2">{dotProduct}</td>
-                        <td className="p-2">{crossProduct}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </section>
-          <Callout variant="sqlExample" className="text-slate-900">
-            <h2 className="font-semibold">Worked teaching example</h2>
-            <ol className="mt-2 list-decimal space-y-2 pl-5">
-              {example.map((step) => <li key={step} className="wrap-break-word">{step}</li>)}
-            </ol>
-          </Callout>
-        </>
+      {children ?? <LessonExplorer key={lesson.id} exploration={exploration} />}
+      <section aria-labelledby="exam-notes" className="space-y-3 rounded-xl border bg-card p-3 sm:p-5">
+        <h2 id="exam-notes" className="text-xl font-semibold">Exam notes</h2>
+        {theory && (
+          <ul className="list-disc space-y-2 pl-5 leading-relaxed">
+            {theory.map((paragraph) => <li key={paragraph}>{paragraph}</li>)}
+          </ul>
+        )}
+        {formula && <FormulaBlock formula={formula} />}
+        {comparison && (
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b bg-muted">
+                  <th scope="col" className="p-2">Property</th>
+                  <th scope="col" className="p-2">Dot product</th>
+                  <th scope="col" className="p-2">Cross product</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparison.map(([property, dotProduct, crossProduct]) => (
+                  <tr key={property} className="border-b align-top">
+                    <th scope="row" className="p-2 font-medium">{property}</th>
+                    <td className="p-2">{dotProduct}</td>
+                    <td className="p-2">{crossProduct}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+      {!children && (
+        <details className="rounded-xl border bg-card p-3 sm:p-5">
+          <summary className="cursor-pointer font-semibold focus-visible:outline-2 focus-visible:outline-offset-2">
+            Show the worked example
+          </summary>
+          <ol className="mt-3 list-decimal space-y-2 pl-5">
+            {example.map((step) => <li key={step} className="wrap-break-word">{step}</li>)}
+          </ol>
+        </details>
       )}
       <section aria-labelledby="topic-check" className="space-y-2">
         <h2 id="topic-check" className="text-xl font-semibold">Topic check</h2>

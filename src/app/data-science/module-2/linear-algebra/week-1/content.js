@@ -119,7 +119,7 @@ export const topics = [
     id: "dot-product",
     title: "Dot product and angles",
     theory: [
-      "Multiply matching components and add the results. The dot product is a scalar. For two nonzero vectors, a positive result means an acute angle, zero means a right angle, and a negative result means an obtuse angle.",
+      "Multiply matching components and add the results. The dot product is a scalar. For two nonzero vectors, a positive result means an angle below 90°, zero means a right angle, and a negative result means an angle above 90°.",
       "The component formula is useful when you know the coordinates. The angle formula is useful when you know the lengths and the angle.",
     ],
     formula: "u · v = u₁v₁ + ⋯ + uₙvₙ = ‖u‖ ‖v‖ cos θ",

@@ -5,9 +5,9 @@ export const topics = [
     id: "matrix-fundamentals",
     title: "Matrix dimensions, entries, and equality",
     theory: [
-      "A matrix is a rectangular arrangement of entries. Rows run across and columns run down. Write its dimensions as rows × columns. Multiplying those two numbers gives the entry count, not the dimensions.",
-      "In aᵢⱼ, i identifies the row and j identifies the column. Count from 1 in the mathematical notation used here. Python lists count from 0.",
-      "Two matrices are equal when their dimensions match and the entries at every matching position agree. In the examples, each inner list in [[2, 4], [6, 8]] represents one row.",
+      "A matrix is a rectangular array of entries. Its dimensions are written as rows × columns. A 2 × 3 matrix has 6 entries.",
+      "The entry aᵢⱼ is in row i, column j. Mathematical matrix positions are counted from 1 here.",
+      "Two matrices are equal only if they have the same dimensions and all corresponding entries are equal.",
     ],
     formula: "Dimensions = m × n (m rows, n columns)\nNumber of entries = m × n evaluated as a number",
     example: [

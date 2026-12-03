@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { TopicLesson } from "../../TopicLesson";
 import { MatrixFundamentals } from "../MatrixFundamentals";
 import { topics, weekPath } from "../content";
+import { explorations } from "../explorations";
 
 export function generateStaticParams() {
   return topics.map(({ id }) => ({ topic: id }));
@@ -29,6 +30,7 @@ export default async function TopicPage({ params }) {
     <TopicLesson
       lesson={topics[index]}
       nextTopic={topics[index + 1]}
+      exploration={explorations[topic]}
       weekLabel="Week 2"
       weekPath={weekPath}
     >
