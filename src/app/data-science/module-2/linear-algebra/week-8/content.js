@@ -1,0 +1,162 @@
+export const weekPath = "/data-science/module-2/linear-algebra/week-8";
+
+export const topics = [
+  {
+    id: "cryptography",
+    title: "Cryptography with Caesar and Hill ciphers",
+    theory: [
+      "Plaintext is the original message. Encryption uses a key to turn it into ciphertext, and decryption recovers the original message. In these classical ciphers, A = 0 through Z = 25. Reduce modulo 26 to get a remainder from 0 to 25.",
+      "The Caesar cipher adds the same key to each letter and subtracts it to decrypt. It has only 26 possible shifts and preserves the letter counts under a new set of labels.",
+      "A Hill cipher groups letters into column vectors. A 2 × 2 key multiplies two-letter blocks. To undo that multiplication, use the inverse modulo 26. For a 2 × 2 key, swap its diagonal entries, negate the off-diagonal entries, and multiply by the modular inverse of its determinant.",
+      "An invertible key needs a determinant coprime to 26. Since 26 = 2 × 13, its determinant must be odd and indivisible by 13. A key that sends two input blocks to the same output loses the information needed to distinguish them.",
+      "In the classroom Hill example, known input and output columns can reveal the key through C = KP. If the plaintext block matrix P has an inverse modulo 26, multiplying on the right by P⁻¹ isolates K.",
+      "Composing linear layers still gives one linear map because W₂(W₁x) = (W₂W₁)x. The thread contrasts this with nonlinear substitutions in AES and with noise-based cryptography, where the small error e in As + e = b hides the exact linear equations. Random projections can reduce dimension and approximately preserve distances, with limited privacy on their own.",
+    ],
+    formula: "Caesar: c = (p + k) mod 26, p = (c − k) mod 26\nHill: c = Kp mod 26, p = K⁻¹c mod 26\nK⁻¹ = (det K)⁻¹ adj(K) mod 26\nA valid key satisfies gcd(det K, 26) = 1",
+    example: [
+      "For Caesar with key 3, HELP is (7, 4, 11, 15). Add 3 to get (10, 7, 14, 18), which spells KHOS. Subtract 3 from each ciphertext value to get back (7, 4, 11, 15).",
+      "Use the Week 8 Hill key K = [[3, 3], [2, 5]]. For HE, multiply (7, 4) to get (3 × 7 + 3 × 4, 2 × 7 + 5 × 4) = (33, 34). Subtract 26 from both entries to get (7, 8), or HI.",
+      "For LP, multiply (11, 15) to get (33 + 45, 22 + 75) = (78, 97). Subtract 3 × 26 = 78 from both entries to get (0, 19), or AT. The ciphertext is HIAT.",
+      "Compute det(K) = 3 × 5 − 3 × 2 = 9. Its modular inverse is 3 because 9 × 3 = 27 ≡ 1. Multiply [[5, −3], [−2, 3]] by 3 and reduce to get K⁻¹ = [[15, 17], [20, 9]].",
+      "Decrypt HI by multiplying (7, 8). The raw entries are (105 + 136, 140 + 72) = (241, 212), which reduce to (7, 4). For AT, multiplying (0, 19) gives (323, 171), which reduce to (11, 15). Together they recover HELP.",
+      "The invalid key [[2, 1], [2, 3]] has determinant 6 − 2 = 4 and gcd(4, 26) = 2. It sends both (13, 0) and (0, 0) to (0, 0) modulo 26 because 2 × 13 = 26.",
+      "In the toy known-plaintext example, stack (7, 4) and (11, 15) as columns of P, and (7, 8) and (0, 19) as columns of C. Here det(P) = 7 × 15 − 11 × 4 = 61 ≡ 9, so P⁻¹ = 3[[15, −11], [−4, 7]] mod 26 = [[19, 19], [14, 21]]. Then CP⁻¹ = [[133, 133], [418, 551]], which reduces to the original key [[3, 3], [2, 5]].",
+    ],
+    question: "With the Week 8 Hill key K = [[3, 3], [2, 5]], encrypt GO and use the modular inverse to check that it decrypts back to GO.",
+    answer: [
+      "G is 6 and O is 14, so the plaintext column is (6, 14).",
+      "Multiply by K to get (3 × 6 + 3 × 14, 2 × 6 + 5 × 14) = (60, 82). Reduce to (60 − 52, 82 − 78) = (8, 4), which spells IE.",
+      "Multiply (8, 4) by K⁻¹ = [[15, 17], [20, 9]]. The raw entries are (120 + 68, 160 + 36) = (188, 196). Subtract 7 × 26 = 182 from each to recover (6, 14), or GO.",
+    ],
+  },
+  {
+    id: "svd-image-compression",
+    title: "Image compression using SVD",
+    theory: [
+      "A grayscale image is a matrix of pixel brightness values, commonly 0 for black through 255 for white. An RGB image has a separate matrix for each of its three color channels.",
+      "In A = UΣVᵀ, singular values weight the image layers. The rank-k approximation keeps the first k layers. Keeping all nonzero layers recovers the original matrix up to numerical precision.",
+      "The retained energy adds the squared singular values of the layers kept. Relative Frobenius error takes the square root of the fraction dropped. The Frobenius norm is the square root of the sum of squared entries.",
+      "Rank-k storage counts mk entries from U, k singular values, and nk entries from V. Compare the resulting number of values with mn. The byte savings also depend on how the pixel values and factors are encoded.",
+      "Pick the smallest k that meets the retained-energy target, or inspect the bend in the singular-value curve. A high retained-energy share can still miss visible details. Real photos can have slowly decreasing singular values, and JPEG uses a different transform.",
+    ],
+    formula: "Aₖ = ∑ᵢ₌₁ᵏ σᵢuᵢvᵢᵀ\nEnergy retained = (∑ᵢ₌₁ᵏ σᵢ²)/(∑ᵢ σᵢ²)\nRelative error = √[(∑ᵢ>ₖ σᵢ²)/(∑ᵢ σᵢ²)]\nStorage: k(m + n + 1) values vs mn pixels\nCompression by value count: k < mn/(m + n + 1)",
+    example: [
+      "In the Week 8 8 × 8 example, place a 4 × 4 block of 8s at the top left and a 4 × 4 block of 4s at the bottom right. All other pixels are zero. Each block of brightness b is b times the outer product of two length-four all-ones vectors.",
+      "The all-ones vector in each block has length √4 = 2. Normalize both vectors to length 1, so each block has one singular value b × 2 × 2 = 4b. The blocks use disjoint rows and columns, giving σ = (32, 16) and rank 2.",
+      "Total energy is 32² + 16² = 1024 + 256 = 1280. At k = 1, the bright block remains, so retained energy is 1024/1280 = 80%. The dropped block contributes 256, giving relative error √(256/1280) = √0.2 ≈ 44.7%.",
+      "At k = 2 both blocks return. The energy share is 1280/1280 = 100% and the relative error is 0.",
+      "For a 1000 × 1000 image, storing pixels takes 1,000,000 values. At k = 50, store 50(1000 + 1000 + 1) = 100,050 values, or 10.005% of the original value count. At k = 100, the count is 200,100, or 20.01%.",
+      "If the first five cumulative energy shares are 60%, 80%, 90%, 96%, and 99%, a 95% target first passes at k = 4.",
+    ],
+    question: "For the 8 × 8 example, compare rank 1 and rank 2 by number of stored values, retained energy, and reconstruction error. Which is the smallest rank that meets a 95% energy target?",
+    answer: [
+      "The original stores 8 × 8 = 64 values. Each retained layer needs 8 + 8 + 1 = 17 values, so k = 1 needs 17 and k = 2 needs 34.",
+      "At rank 1, the retained energy is 1024 out of 1280, or 80%. The relative Frobenius error is √(256/1280) ≈ 44.7%.",
+      "At rank 2, the retained energy is 1280/1280 = 100% and the error is 0. Rank 2 is the first to meet 95%, and it uses 34/64 × 100 = 53.125% of the original value count.",
+    ],
+  },
+  {
+    id: "pooling",
+    title: "Max, average, and global pooling",
+    theory: [
+      "Pooling replaces a window of feature values with a summary. Max pooling keeps the strongest response. Average pooling keeps the mean and smooths local variation. Global pooling uses one window across an entire channel.",
+      "The window size controls how many values are grouped. Stride is how far the window moves each time. With no padding, count the output positions independently for height and width.",
+      "Average pooling is linear. Flatten the input by rows and build y = Px with one row of P per window. Give each input inside that window equal weight. For disjoint windows these rows are independent.",
+      "Max pooling is nonlinear. For x = (1, 0, 0, 0) and y = (0, 1, 0, 0), max(x + y) = 1 while max(x) + max(y) = 2. A fixed linear map would have to give the same value to both expressions.",
+      "Input differences in the null space of P leave all averages unchanged. Pooling loses exact positions and values, while small shifts within one window can leave a response unchanged. Smaller feature maps reduce computation and let later layers cover a larger region.",
+      "Global average pooling reduces a 7 × 7 × 512 feature map from 25,088 values to 512, one per channel. This can reduce parameters before a classifier. The thread also mentions strided convolution as an alternative and pooling over graphs and sequences.",
+    ],
+    formula: "Output size per axis = floor((input size − window size)/stride) + 1\nAverage pooling: y = Px\nNullity(P) = number of columns − rank(P)",
+    example: [
+      "Use the Week 8 matrix [[1, 3, 2, 1], [4, 6, 5, 2], [7, 2, 1, 0], [3, 8, 4, 9]] with a 2 × 2 window and stride 2. There are floor((4 − 2)/2) + 1 = 2 positions per axis.",
+      "Top-left values (1, 3, 4, 6) give a max of 6 and a mean of 14/4 = 3.5. Top-right values (2, 1, 5, 2) give a max of 5 and a mean of 10/4 = 2.5.",
+      "Bottom-left values (7, 2, 3, 8) give a max of 8 and a mean of 20/4 = 5. Bottom-right values (1, 0, 4, 9) give a max of 9 and a mean of 14/4 = 3.5.",
+      "So max pooling gives [[6, 5], [8, 9]], and average pooling gives [[3.5, 2.5], [5, 3.5]]. Global max is 9. The global mean is (14 + 10 + 20 + 14)/16 = 58/16 = 3.625.",
+      "The first row of P has 1/4 weights at positions 1, 2, 5, and 6 in row-major order. The other rows use the other windows. P has size 4 × 16 and rank 4, so its nullity is 16 − 4 = 12.",
+      "For example, change the top-left window from [[1, 3], [4, 6]] to [[2, 2], [4, 6]]. The added values +1 and −1 cancel. Both windows still average to 3.5, so that change cannot be recovered from the output.",
+    ],
+    question: "Find the output size for a 7 × 6 input with a 3 × 3 window, stride 2, and no padding. For the 4 × 4 example, explain why the original input cannot be recovered from the four averages.",
+    answer: [
+      "Height is floor((7 − 3)/2) + 1 = floor(2) + 1 = 3.",
+      "Width is floor((6 − 3)/2) + 1 = floor(1.5) + 1 = 2. The output is 3 × 2.",
+      "For the 4 × 4 example, there are four independent average rows and 16 inputs, giving nullity 12. For instance, adding 1 to the first value of a window and subtracting 1 from the next leaves the mean unchanged. The output cannot distinguish the two inputs.",
+    ],
+  },
+  {
+    id: "pagerank",
+    title: "PageRank, steady states, and damping",
+    theory: [
+      "PageRank measures the long-run visit probabilities of a random surfer. An incoming link contributes more when it comes from a high-rank page, and a page splits its outgoing probability among its links.",
+      "Use columns for starting pages and rows for destinations. For a page with two outgoing links, place 1/2 in each corresponding row. Every valid probability column sums to 1.",
+      "Repeat rₜ₊₁ = Mrₜ starting from a probability vector. A stationary distribution satisfies Mr = r, so it is an eigenvector for eigenvalue 1 whose entries sum to 1.",
+      "A dangling page has no outgoing links. Use a uniform column for it in this model to keep its probability in circulation. A closed group of pages can trap the undamped surfer, and some graphs can have multiple steady states.",
+      "With damping d, follow a link with probability d and teleport with probability 1 − d. Uniform teleportation adds (1 − d)/n to each entry. For 0 ≤ d < 1 this makes G positive, gives a unique steady state, and keeps other eigenvalue magnitudes at most d, so iteration converges.",
+      "The thread applies the same idea to citation and social networks, normalized message spreading in graph neural networks, recommendations with personalized teleportation, and TextRank on word or sentence similarity graphs.",
+    ],
+    formula: "Mᵢⱼ = P(page j → page i)\nrₜ₊₁ = Mrₜ, Mr = r at steady state\nG = dM + [(1 − d)/n]11ᵀ\nrₜ₊₁ = Grₜ with damping, Gr = r at steady state",
+    example: [
+      "Use the Week 8 links A → B and C, B → C, C → A, and D → C. In page order A, B, C, D, use M = [[0, 0, 1, 0], [1/2, 0, 0, 0], [1/2, 1, 0, 1], [0, 0, 0, 0]]. Column A splits into two halves. Each other column has one 1.",
+      "From r₀ = (0.25, 0.25, 0.25, 0.25), one step gives (0.25, 0.125, 0.125 + 0.25 + 0.25, 0) = (0.25, 0.125, 0.625, 0). The row for D is zero because D has no incoming links.",
+      "At r = (0.4, 0.2, 0.4, 0), the four row products give (0.4, 0.5 × 0.4, 0.5 × 0.4 + 0.2 + 0, 0) = (0.4, 0.2, 0.4, 0). A and C tie for first.",
+      "For d = 0.85 and n = 4, uniform teleportation contributes (1 − 0.85)/4 = 0.0375 to each page at every step. The fourth row of G is entirely 0.0375, so r_D = 0.0375 at steady state.",
+      "Write a = 0.85c + 0.0375 and b = 0.425a + 0.0375 from the first two rows. Substitute these and r_D into a + b + c + r_D = 1, giving 2.21125c = 0.8715625. This yields c ≈ 0.39415, a ≈ 0.37253, and b ≈ 0.19582. The ranking is C, A, B, D.",
+    ],
+    question: "For the Week 8 graph, take one damped step from the uniform vector using d = 0.85. Give the new probabilities and explain the effect on D.",
+    answer: [
+      "The link-only step from the uniform vector is (0.25, 0.125, 0.625, 0), because A gets C’s 0.25, B gets half of A’s, and C gets half of A’s plus the full amounts at B and D.",
+      "Multiply these entries by 0.85 to get (0.2125, 0.10625, 0.53125, 0). Teleportation adds (1 − 0.85)/4 = 0.0375 to each entry.",
+      "The new vector is (0.25, 0.14375, 0.56875, 0.0375), with total 1. D is reached through teleportation even though its incoming-link row is zero.",
+    ],
+  },
+];
+
+export const theoryTest = [
+  {
+    id: "exam-1",
+    marks: 5,
+    question: "Encrypt MATRIX with Caesar key 5 and decrypt YMJ with the same key. For the Hill key K = [[3, 3], [2, 5]], show that it is valid, find its inverse modulo 26, and use that inverse to decrypt HI. Why does adding more linear layers leave a Hill-style cipher linear?",
+    answer: [
+      "MATRIX maps to (12, 0, 19, 17, 8, 23). Adding 5 gives (17, 5, 24, 22, 13, 28), which reduces to (17, 5, 24, 22, 13, 2) and spells RFYWNC. Subtract 5 from YMJ = (24, 12, 9) to get (19, 7, 4), or THE. [1 mark]",
+      "The Hill key has determinant 3 × 5 − 3 × 2 = 9. Since gcd(9, 26) = 1 the key is valid. The inverse of 9 modulo 26 is 3 because 9 × 3 = 26 + 1. [1 mark]",
+      "Multiply the adjugate [[5, −3], [−2, 3]] by 3 to get [[15, −9], [−6, 9]]. Reducing each entry gives K⁻¹ = [[15, 17], [20, 9]]. [1 mark]",
+      "HI maps to (7, 8). Multiply by K⁻¹ to get (15 × 7 + 17 × 8, 20 × 7 + 9 × 8) = (241, 212). Reduce to (7, 4), or HE. [1 mark]",
+      "The composition W₂(W₁x) = (W₂W₁)x is one matrix product with x. More linear layers still collapse to one linear map. [1 mark]",
+    ],
+  },
+  {
+    id: "exam-2",
+    marks: 5,
+    question: "For a 1000 × 1000 image, find the original value count, the value count at rank 50, and the percentage stored. In a separate 8 × 8 image with singular values 32 and 16, find the total energy, the rank-one retained share, and the relative Frobenius error.",
+    answer: [
+      "The original image stores mn = 1000 × 1000 = 1,000,000 pixel values. [1 mark]",
+      "Rank 50 stores 50(1000 + 1000 + 1) = 100,050 values. That is 100,050/1,000,000 × 100 = 10.005% of the original count. [1 mark]",
+      "For the 8 × 8 image, square and add both singular values. Total energy is 32² + 16² = 1024 + 256 = 1280. [1 mark]",
+      "Rank one keeps only 32² = 1024 energy. The share is 1024/1280 × 100 = 80%. [1 mark]",
+      "The dropped energy is 256, so the relative Frobenius error is √(256/1280) = √0.2 ≈ 0.447, or 44.7%. [1 mark]",
+    ],
+  },
+  {
+    id: "exam-3",
+    marks: 5,
+    question: "On [[1, 3, 2, 1], [4, 6, 5, 2], [7, 2, 1, 0], [3, 8, 4, 9]], apply 2 × 2 max and average pooling with stride 2 and no padding. Find the output dimensions, both outputs, the size and nullity of the average pooling matrix, and explain why max pooling is nonlinear.",
+    answer: [
+      "There are floor((4 − 2)/2) + 1 = 2 window positions per axis, giving a 2 × 2 output. [1 mark]",
+      "The four windows have maxima 6 from (1, 3, 4, 6), 5 from (2, 1, 5, 2), 8 from (7, 2, 3, 8), and 9 from (1, 0, 4, 9). The output is [[6, 5], [8, 9]]. [1 mark]",
+      "In the same order the sums are 14, 10, 20, and 14. Dividing each by 4 gives [[3.5, 2.5], [5, 3.5]]. [1 mark]",
+      "The average map sends 16 inputs to 4 outputs, so P is 4 × 16. Its four rows are independent because their nonzero entries lie in disjoint positions. Nullity is 16 − 4 = 12. [1 mark]",
+      "Take two windows x = (1, 0, 0, 0) and y = (0, 1, 0, 0). The sum has max 1, but the individual maxima add to 2. This violates additivity, so max pooling is nonlinear. [1 mark]",
+    ],
+  },
+  {
+    id: "exam-4",
+    marks: 5,
+    question: "Use the links A → B and C, B → C, C → A, and D → C. Build the link matrix in order A, B, C, D. Compute the first two undamped steps from a uniform start. Write the damped matrix for d = 0.85 and give D’s steady-state probability.",
+    answer: [
+      "Column A gives (0, 1/2, 1/2, 0). Columns B and D both give (0, 0, 1, 0). Column C gives (1, 0, 0, 0). Together M = [[0, 0, 1, 0], [1/2, 0, 0, 0], [1/2, 1, 0, 1], [0, 0, 0, 0]]. [1 mark]",
+      "From r₀ = (0.25, 0.25, 0.25, 0.25), the row products for r₁ are (0.25, 0.25/2, 0.25/2 + 0.25 + 0.25, 0) = (0.25, 0.125, 0.625, 0). [1 mark]",
+      "For r₂ the rows give (0.625, 0.25/2, 0.25/2 + 0.125 + 0, 0) = (0.625, 0.125, 0.25, 0). [1 mark]",
+      "Teleportation has probability 1 − 0.85 = 0.15, so its per-page probability is 0.15/4 = 0.0375. Thus G = 0.85M + 0.0375J, where J is the 4 × 4 matrix of ones. [1 mark]",
+      "D has no incoming links, so its row of G comes entirely from teleportation. Its steady-state entry is 0.0375(r_A + r_B + r_C + r_D) = 0.0375 × 1 = 0.0375. [1 mark]",
+    ],
+  },
+];
