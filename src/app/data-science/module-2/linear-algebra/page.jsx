@@ -29,6 +29,11 @@ export default function LinearAlgebraPage() {
           description: "Systems of Linear Equations",
           href: "/data-science/module-2/linear-algebra/week-3",
         },
+        {
+          title: "Week 4",
+          description: "Homogeneous Systems, Rank, and Nullity",
+          href: "/data-science/module-2/linear-algebra/week-4",
+        },
       ]}
     />
   );

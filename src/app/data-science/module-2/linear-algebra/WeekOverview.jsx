@@ -6,7 +6,7 @@ import { PracticeQuestion } from "@/components/notes/PracticeQuestion";
 export function WeekOverview({ weekLabel, title, weekPath, topics, theoryTest }) {
   return (
     <div className="flex flex-col gap-7">
-      <header className="space-y-3">
+      <header className="flex flex-col items-start gap-4">
         <Link href="/data-science/module-2/linear-algebra" className="text-sm text-muted-foreground hover:underline">
           ← Linear Algebra
         </Link>
