@@ -4,7 +4,7 @@ export function ModuleIndex({ title, backHref, backLabel, entries }) {
   const cardClass = "block rounded-xl border bg-card p-5 text-card-foreground shadow-sm";
 
   return (
-    <main className="mx-auto flex max-w-3xl flex-col gap-6 px-6 py-10">
+    <main className="mx-auto flex max-w-6xl flex-col gap-6 px-3 py-6 sm:px-5 sm:py-8">
       <Link href={backHref} className="text-sm text-muted-foreground hover:underline">
         ← {backLabel}
       </Link>
