@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
+import { FormulaBlock } from "./FormulaBlock";
 import { PracticeQuestion } from "./PracticeQuestion";
 import { theoryTest, topics, weekPath } from "./content";
 
@@ -55,14 +56,11 @@ export default function WeekOnePage() {
 
       <section aria-labelledby="formula-sheet" className="space-y-3 border-t pt-5">
         <h2 id="formula-sheet" className="text-xl font-semibold">Formula revision sheet</h2>
-        <dl className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2">
           {topics.filter(({ formula }) => formula).map(({ id, title, formula }) => (
-            <div key={id} className="rounded-lg border p-3">
-              <dt className="font-medium">{title}</dt>
-              <dd className="mt-1 wrap-break-word text-muted-foreground">{formula}</dd>
-            </div>
+            <FormulaBlock key={id} label={title} formula={formula} />
           ))}
-        </dl>
+        </div>
       </section>
 
       <section aria-labelledby="practical" className="space-y-2 border-t pt-5">

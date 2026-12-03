@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Callout } from "@/components/notes/Callout";
 import { pageMetadata } from "@/lib/seo";
+import { FormulaBlock } from "../FormulaBlock";
 import { PracticeQuestion } from "../PracticeQuestion";
 import { topics, weekPath } from "../content";
 
@@ -37,7 +38,7 @@ export default async function TopicPage({ params }) {
       <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
       <section className="space-y-3 text-base leading-relaxed" aria-label="Explanation">
         {theory?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        {formula && <p className="rounded-lg border bg-muted p-3 font-medium wrap-break-word">{formula}</p>}
+        {formula && <FormulaBlock formula={formula} />}
         {comparison && (
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">

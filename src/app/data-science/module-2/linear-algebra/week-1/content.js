@@ -124,7 +124,7 @@ export const topics = [
       "Its magnitude is the area of the parallelogram formed by the two inputs. Reversing their order reverses the result. Parallel vectors, including two copies of the same vector, have a zero cross product.",
       "Applications in the thread include finding surface normals in computer graphics, determining a robot gripper’s orientation, and reasoning about heading and tilt in navigation. The thread also connects orthogonality to PCA and feature analysis.",
     ],
-    formula: "u × v = (u₂v₃ − u₃v₂, u₃v₁ − u₁v₃, u₁v₂ − u₂v₁); ‖u × v‖ = ‖u‖ ‖v‖ sin θ",
+    formula: "u × v = (u₂v₃ − u₃v₂, u₃v₁ − u₁v₃, u₁v₂ − u₂v₁)\n‖u × v‖ = ‖u‖ ‖v‖ sin θ",
     example: "For u = (2, 0, 0) and v = (0, 3, 0), u × v = (0, 0, 6). The parallelogram area is 6 square units.",
     question: "Find (1, 2, 0) × (0, 0, 3). What happens if you reverse the order?",
     answer: "The cross product is (6, −3, 0). Reversing the order gives (−6, 3, 0).",
