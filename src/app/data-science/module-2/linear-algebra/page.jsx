@@ -1,0 +1,25 @@
+import { ModuleIndex } from "../../ModuleIndex";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Linear Algebra",
+  description: "Browse weekly Linear Algebra notes and practice.",
+  path: "/data-science/module-2/linear-algebra",
+});
+
+export default function LinearAlgebraPage() {
+  return (
+    <ModuleIndex
+      title="Linear Algebra"
+      backHref="/data-science/module-2"
+      backLabel="Module 2"
+      entries={[
+        {
+          title: "Week 1",
+          description: "Introduction to Vectors",
+          href: "/data-science/module-2/linear-algebra/week-1",
+        },
+      ]}
+    />
+  );
+}
