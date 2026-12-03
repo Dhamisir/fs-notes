@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { TopicLesson } from "../../TopicLesson";
+import { MatrixFundamentals } from "../MatrixFundamentals";
 import { topics, weekPath } from "../content";
 
 export function generateStaticParams() {
@@ -24,5 +25,14 @@ export default async function TopicPage({ params }) {
   const index = topics.findIndex(({ id }) => id === topic);
   if (index === -1) notFound();
 
-  return <TopicLesson lesson={topics[index]} nextTopic={topics[index + 1]} weekLabel="Week 2" weekPath={weekPath} />;
+  return (
+    <TopicLesson
+      lesson={topics[index]}
+      nextTopic={topics[index + 1]}
+      weekLabel="Week 2"
+      weekPath={weekPath}
+    >
+      {topic === "matrix-fundamentals" ? <MatrixFundamentals /> : null}
+    </TopicLesson>
+  );
 }
