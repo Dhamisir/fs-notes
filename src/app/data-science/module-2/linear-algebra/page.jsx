@@ -44,6 +44,11 @@ export default function LinearAlgebraPage() {
           description: "Diagonalization and Matrix Stability",
           href: "/data-science/module-2/linear-algebra/week-6",
         },
+        {
+          title: "Week 7",
+          description: "Singular Value Decomposition",
+          href: "/data-science/module-2/linear-algebra/week-7",
+        },
       ]}
     />
   );

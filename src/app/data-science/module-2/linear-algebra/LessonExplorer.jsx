@@ -9,7 +9,7 @@ const colors = [
   "border-emerald-700 bg-emerald-700 text-emerald-700 dark:border-emerald-400 dark:bg-emerald-400 dark:text-emerald-400",
 ];
 
-function VectorPlot({ vectors, extent }) {
+function VectorPlot({ vectors, extent, ellipse }) {
   const toPercent = (coordinate) => 50 + (coordinate * 45) / extent;
 
   return (
@@ -19,6 +19,16 @@ function VectorPlot({ vectors, extent }) {
         <div className="absolute inset-x-0 top-1/2 border-t border-muted-foreground/50" />
         <span className="absolute right-2 top-1/2 text-xs text-muted-foreground">x</span>
         <span className="absolute top-1 left-[52%] text-xs text-muted-foreground">y</span>
+        {ellipse && (
+          <div
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-sky-500 bg-sky-500/10"
+            style={{
+              width: `${(ellipse.radii[0] * 90) / extent}%`,
+              height: `${(ellipse.radii[1] * 90) / extent}%`,
+              rotate: `${-ellipse.angle}rad`,
+            }}
+          />
+        )}
         {vectors.map(({ label, from = [0, 0], to, line }, index) => {
           const [dx, dy] = [to[0] - from[0], to[1] - from[1]];
           const length = Math.hypot(dx, dy);
@@ -45,6 +55,7 @@ function VectorPlot({ vectors, extent }) {
         })}
       </div>
       <figcaption className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs">
+        {ellipse && <span className="w-full text-center font-medium">{ellipse.label}</span>}
         {vectors.map(({ label, from, to }, index) => (
           <span key={label} className="flex items-center gap-2">
             <span aria-hidden="true" className={cn("size-2 rounded-full", colors[index])} />
@@ -90,7 +101,7 @@ export function LessonExplorer({ exploration, solution = false }) {
   const titleId = useId();
   const [selected, setSelected] = useState(0);
   const { prompt, options, extent = 4 } = exploration;
-  const { result, explanation, matrices, vectors, flow } = options[selected];
+  const { result, explanation, matrices, vectors, flow, ellipse } = options[selected];
   const Heading = solution ? "h3" : "h2";
 
   return (
@@ -116,7 +127,7 @@ export function LessonExplorer({ exploration, solution = false }) {
         ))}
       </div>
       <div className={cn("mt-4 grid items-center gap-4", !solution && (vectors || matrices) && "lg:grid-cols-2")}>
-        {vectors && <VectorPlot vectors={vectors} extent={extent} />}
+        {vectors && <VectorPlot vectors={vectors} extent={extent} ellipse={ellipse} />}
         {matrices && <MatrixTiles matrices={matrices} />}
         {flow && (
           <ol className="flex flex-wrap gap-2" aria-label="Calculation flow">
