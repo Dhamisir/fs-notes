@@ -4,7 +4,7 @@ import { FormulaBlock } from "@/components/notes/FormulaBlock";
 import { PracticeQuestion } from "@/components/notes/PracticeQuestion";
 import { LessonExplorer } from "./LessonExplorer";
 
-export function WeekOverview({ weekLabel, title, weekPath, topics, theoryTest, answerVisuals, solutions }) {
+export function WeekOverview({ weekLabel, title, weekPath, topics, theoryTest, answerVisuals, solutions, children, practicalHref }) {
   return (
     <div className="flex flex-col gap-7">
       <header className="flex flex-col items-start gap-4">
@@ -12,6 +12,7 @@ export function WeekOverview({ weekLabel, title, weekPath, topics, theoryTest, a
           ← Linear Algebra
         </Link>
         <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
+        {practicalHref && <a href={practicalHref} className="text-sm font-semibold underline underline-offset-4">NumPy practical and assessment</a>}
       </header>
 
       <section aria-labelledby="syllabus" className="space-y-3">
@@ -57,6 +58,8 @@ export function WeekOverview({ weekLabel, title, weekPath, topics, theoryTest, a
           ))}
         </div>
       </section>
+
+      {children}
     </div>
   );
 }

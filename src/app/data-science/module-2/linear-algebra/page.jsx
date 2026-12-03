@@ -34,6 +34,11 @@ export default function LinearAlgebraPage() {
           description: "Homogeneous Systems, Rank, and Nullity",
           href: "/data-science/module-2/linear-algebra/week-4",
         },
+        {
+          title: "Week 5",
+          description: "Eigenvalues and Eigenvectors",
+          href: "/data-science/module-2/linear-algebra/week-5",
+        },
       ]}
     />
   );
