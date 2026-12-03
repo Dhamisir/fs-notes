@@ -2,43 +2,19 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { MatrixTable } from "@/components/notes/MatrixTable";
 
 const matrix = [
   [2, 4, 6],
   [1, 3, 5],
 ];
 
-function MatrixPreview({ label, values, highlightLast }) {
-  return (
-    <table className="w-full table-fixed border-separate border-spacing-1 text-center font-mono">
-      <caption className="mb-2 text-left font-sans text-sm font-semibold">Matrix {label} · 2 × 3</caption>
-      <tbody>
-        {values.map((row, rowIndex) => (
-          <tr key={rowIndex}>
-            {row.map((value, columnIndex) => (
-              <td
-                key={columnIndex}
-                className={cn(
-                  "rounded-md border bg-background px-2 py-2",
-                  highlightLast && rowIndex === 1 && columnIndex === 2 &&
-                    "border-amber-500 bg-amber-100 font-bold text-amber-950 dark:bg-amber-950 dark:text-amber-100",
-                )}
-              >
-                {value}
-              </td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
 export function MatrixFundamentals() {
   const [[row, column], setEntry] = useState([0, 1]);
   const [hasDifference, setHasDifference] = useState(false);
   const rowCount = matrix.length;
   const columnCount = matrix[0].length;
+  const changedEntries = hasDifference ? [rowCount * columnCount - 1] : [];
   const matrixB = [matrix[0], [1, 3, hasDifference ? 7 : 5]];
 
   return (
@@ -136,8 +112,8 @@ export function MatrixFundamentals() {
         <h2 id="matrix-equality" className="text-2xl font-semibold tracking-tight">When are two matrices equal?</h2>
         <p className="mt-2 text-muted-foreground">Check the shape first. Then match the numbers at the same position.</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <MatrixPreview label="A" values={matrix} highlightLast={hasDifference} />
-          <MatrixPreview label="B" values={matrixB} highlightLast={hasDifference} />
+          <MatrixTable label="Matrix A · 2 × 3" rows={matrix} active={changedEntries} variant="comparison" />
+          <MatrixTable label="Matrix B · 2 × 3" rows={matrixB} active={changedEntries} variant="comparison" />
         </div>
         <button
           type="button"

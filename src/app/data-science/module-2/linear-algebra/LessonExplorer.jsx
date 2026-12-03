@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { cn } from "@/lib/utils";
+import { MatrixTable } from "@/components/notes/MatrixTable";
 
 const colors = [
   "border-sky-700 bg-sky-700 text-sky-700 dark:border-sky-400 dark:bg-sky-400 dark:text-sky-400",
@@ -70,29 +71,7 @@ function VectorPlot({ vectors, extent, ellipse }) {
 function MatrixTiles({ matrices }) {
   return (
     <div className="flex flex-wrap items-start gap-4">
-      {matrices.map(({ label, rows, active = [] }) => (
-        <table key={label} className="max-w-full border-separate border-spacing-1 text-center font-mono text-sm">
-          <caption className="mb-1 text-left font-sans text-xs font-semibold">{label}</caption>
-          <tbody>
-            {rows.map((row, rowIndex) => (
-              <tr key={rowIndex}>
-                {row.map((value, columnIndex) => (
-                  <td
-                    key={columnIndex}
-                    className={cn(
-                      "min-w-8 rounded border bg-background px-1.5 py-1 sm:min-w-9",
-                      active.includes(rowIndex * row.length + columnIndex) &&
-                        "border-sky-300 bg-sky-100 font-bold text-sky-950 dark:border-sky-600 dark:bg-sky-950 dark:text-sky-100",
-                    )}
-                  >
-                    {value}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      ))}
+      {matrices.map((matrix) => <MatrixTable key={matrix.label} {...matrix} />)}
     </div>
   );
 }

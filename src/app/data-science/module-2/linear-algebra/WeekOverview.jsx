@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FormulaBlock } from "@/components/notes/FormulaBlock";
-import { PracticeQuestion } from "@/components/notes/PracticeQuestion";
-import { LessonExplorer } from "./LessonExplorer";
+import { VisualPracticeQuestion } from "./VisualPracticeQuestion";
 
 export function WeekOverview({ weekLabel, title, weekPath, topics, theoryTest, answerVisuals, solutions, children, practicalHref }) {
   return (
@@ -42,9 +41,9 @@ export function WeekOverview({ weekLabel, title, weekPath, topics, theoryTest, a
         <ol className="list-decimal space-y-3 pl-6 marker:font-semibold">
           {theoryTest.map(({ id, marks, question, answer }) => (
             <li key={question}>
-              <PracticeQuestion marks={marks} question={question} answer={answer}>
-                {solutions?.[id] ?? <LessonExplorer exploration={answerVisuals[id]} solution />}
-              </PracticeQuestion>
+              <VisualPracticeQuestion marks={marks} question={question} answer={answer} exploration={answerVisuals?.[id]}>
+                {solutions?.[id]}
+              </VisualPracticeQuestion>
             </li>
           ))}
         </ol>

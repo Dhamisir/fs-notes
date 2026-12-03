@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { PracticeQuestion } from "@/components/notes/PracticeQuestion";
 import { pageMetadata } from "@/lib/seo";
-import { LessonExplorer } from "../LessonExplorer";
+import { VisualPracticeQuestion } from "../VisualPracticeQuestion";
 import { assignment } from "./content";
 import { walkthroughs } from "./walkthroughs";
 
@@ -19,7 +18,7 @@ export const metadata = pageMetadata({
 
 export default function AssignmentPage() {
   return (
-    <article className="flex flex-col gap-7">
+    <article data-smooth-scroll className="flex flex-col gap-7">
       <header className="space-y-3">
         <Link href="/data-science/module-2/linear-algebra" className="text-sm text-muted-foreground hover:underline">
           ← Linear Algebra
@@ -49,14 +48,13 @@ export default function AssignmentPage() {
           </h2>
           <p className="whitespace-pre-line wrap-break-word rounded-lg bg-muted px-3 py-2 font-mono text-sm">{data}</p>
           {parts.map(({ id, title: partTitle, prompt, marks, answer }) => (
-            <PracticeQuestion
+            <VisualPracticeQuestion
               key={id}
               marks={marks}
               question={<><span className="block font-semibold">{number}({id.at(-1)}) — {partTitle}</span><span className="mt-1 block">{prompt}</span></>}
               answer={answer}
-            >
-              <LessonExplorer exploration={walkthroughs[id]} solution />
-            </PracticeQuestion>
+              exploration={walkthroughs[id]}
+            />
           ))}
         </section>
       ))}
