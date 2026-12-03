@@ -62,11 +62,6 @@ export default function WeekOnePage() {
           ))}
         </div>
       </section>
-
-      <section aria-labelledby="practical" className="space-y-2 border-t pt-5">
-        <h2 id="practical" className="text-xl font-semibold">Python practical</h2>
-        <p className="text-muted-foreground">The Python lesson and practical assessment are pending Week 1 course materials.</p>
-      </section>
     </div>
   );
 }

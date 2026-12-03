@@ -64,7 +64,9 @@ export default async function TopicPage({ params }) {
       </section>
       <Callout variant="sqlExample" className="text-slate-900">
         <h2 className="font-semibold">Worked teaching example</h2>
-        <p className="mt-1">{example}</p>
+        <ol className="mt-2 list-decimal space-y-2 pl-5">
+          {example.map((step) => <li key={step} className="wrap-break-word">{step}</li>)}
+        </ol>
       </Callout>
       <section aria-labelledby="topic-check" className="space-y-2">
         <h2 id="topic-check" className="text-xl font-semibold">Topic check</h2>

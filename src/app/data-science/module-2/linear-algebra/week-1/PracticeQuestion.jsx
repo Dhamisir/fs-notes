@@ -13,7 +13,12 @@ export function PracticeQuestion({ question, answer, marks }) {
           <span className="hidden group-open:inline">Hide answer</span>
           <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
         </summary>
-        <p className="mt-3 rounded-md border-s-2 border-primary bg-muted/60 p-3 text-sm leading-relaxed">{answer}</p>
+        <div className="mt-3 rounded-md border-s-2 border-primary bg-muted/60 p-3 text-sm leading-relaxed">
+          <h3 className="font-semibold">{marks ? "Worked solution and marks" : "Worked answer"}</h3>
+          <ol className="mt-2 list-decimal space-y-2 pl-5">
+            {answer.map((step) => <li key={step} className="wrap-break-word">{step}</li>)}
+          </ol>
+        </div>
       </details>
     </div>
   );
