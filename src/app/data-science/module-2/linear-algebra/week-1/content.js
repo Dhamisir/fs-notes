@@ -281,6 +281,7 @@ export const topics = [
 export const theoryTest = [
   {
     marks: 4,
+    id: "vector-magnitude-and-unit-vector",
     question: "Explain why component order matters. Then find the magnitude and unit vector of v = (2, −3, 6).",
     answer: [
       "Component order matters because each position represents a particular axis or feature. For example, (2, −3, 6) has x = 2, whereas (−3, 2, 6) has x = −3. [1 mark]",

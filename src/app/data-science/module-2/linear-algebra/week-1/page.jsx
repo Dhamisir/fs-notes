@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import { WeekOverview } from "../WeekOverview";
+import { VectorMagnitudeSolution } from "./VectorMagnitudeSolution";
 import { theoryTest, topics, weekPath } from "./content";
 
 const title = "Week 1 — Introduction to Vectors";
@@ -11,5 +12,14 @@ export const metadata = pageMetadata({
 });
 
 export default function WeekOnePage() {
-  return <WeekOverview weekLabel="Week 1" title={title} weekPath={weekPath} topics={topics} theoryTest={theoryTest} />;
+  return (
+    <WeekOverview
+      weekLabel="Week 1"
+      title={title}
+      weekPath={weekPath}
+      topics={topics}
+      theoryTest={theoryTest}
+      solutions={{ "vector-magnitude-and-unit-vector": <VectorMagnitudeSolution /> }}
+    />
+  );
 }

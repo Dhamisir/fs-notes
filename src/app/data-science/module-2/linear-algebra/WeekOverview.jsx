@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { FormulaBlock } from "@/components/notes/FormulaBlock";
 import { PracticeQuestion } from "@/components/notes/PracticeQuestion";
 
-export function WeekOverview({ weekLabel, title, weekPath, topics, theoryTest }) {
+export function WeekOverview({ weekLabel, title, weekPath, topics, theoryTest, solutions }) {
   return (
     <div className="flex flex-col gap-7">
       <header className="flex flex-col items-start gap-4">
@@ -38,9 +38,9 @@ export function WeekOverview({ weekLabel, title, weekPath, topics, theoryTest })
         </div>
         <p className="text-sm text-muted-foreground">Attempt all questions and show your working before checking the answers.</p>
         <ol className="list-decimal space-y-3 pl-6 marker:font-semibold">
-          {theoryTest.map(({ marks, question, answer }) => (
+          {theoryTest.map(({ id, marks, question, answer }) => (
             <li key={question}>
-              <PracticeQuestion marks={marks} question={question} answer={answer} />
+              <PracticeQuestion marks={marks} question={question} answer={answer}>{solutions?.[id]}</PracticeQuestion>
             </li>
           ))}
         </ol>
