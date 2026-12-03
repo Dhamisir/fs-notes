@@ -39,6 +39,11 @@ export default function LinearAlgebraPage() {
           description: "Eigenvalues and Eigenvectors",
           href: "/data-science/module-2/linear-algebra/week-5",
         },
+        {
+          title: "Week 6",
+          description: "Diagonalization and Matrix Stability",
+          href: "/data-science/module-2/linear-algebra/week-6",
+        },
       ]}
     />
   );
