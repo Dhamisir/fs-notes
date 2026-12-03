@@ -19,6 +19,11 @@ export default function LinearAlgebraPage() {
           description: "Introduction to Vectors",
           href: "/data-science/module-2/linear-algebra/week-1",
         },
+        {
+          title: "Week 2",
+          description: "Matrix Algebra",
+          href: "/data-science/module-2/linear-algebra/week-2",
+        },
       ]}
     />
   );
