@@ -49,6 +49,11 @@ export default function LinearAlgebraPage() {
           description: "Singular Value Decomposition",
           href: "/data-science/module-2/linear-algebra/week-7",
         },
+        {
+          title: "Week 8",
+          description: "Applications of Linear Algebra",
+          href: "/data-science/module-2/linear-algebra/week-8",
+        },
       ]}
     />
   );

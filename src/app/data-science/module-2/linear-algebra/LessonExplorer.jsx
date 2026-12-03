@@ -97,11 +97,34 @@ function MatrixTiles({ matrices }) {
   );
 }
 
+function PixelGrid({ pixels }) {
+  const { label, rows, white } = pixels;
+
+  return (
+    <figure className="mx-auto w-full max-w-56">
+      <div
+        aria-hidden="true"
+        className="grid overflow-hidden rounded-md border border-muted-foreground/50 bg-black"
+        style={{ gridTemplateColumns: `repeat(${rows[0].length}, minmax(0, 1fr))` }}
+      >
+        {rows.flat().map((value, index) => (
+          <div
+            key={index}
+            className="aspect-square border border-neutral-500/50"
+            style={{ backgroundColor: `rgb(255 255 255 / ${value / white})` }}
+          />
+        ))}
+      </div>
+      <figcaption className="mt-2 text-center text-xs">{label}</figcaption>
+    </figure>
+  );
+}
+
 export function LessonExplorer({ exploration, solution = false }) {
   const titleId = useId();
   const [selected, setSelected] = useState(0);
   const { prompt, options, extent = 4 } = exploration;
-  const { result, explanation, matrices, vectors, flow, ellipse } = options[selected];
+  const { result, explanation, matrices, vectors, flow, ellipse, pixels } = options[selected];
   const Heading = solution ? "h3" : "h2";
 
   return (
@@ -126,8 +149,9 @@ export function LessonExplorer({ exploration, solution = false }) {
           </button>
         ))}
       </div>
-      <div className={cn("mt-4 grid items-center gap-4", !solution && (vectors || matrices) && "lg:grid-cols-2")}>
+      <div className={cn("mt-4 grid items-center gap-4", !solution && (vectors || matrices || pixels) && "lg:grid-cols-2")}>
         {vectors && <VectorPlot vectors={vectors} extent={extent} ellipse={ellipse} />}
+        {pixels && <PixelGrid pixels={pixels} />}
         {matrices && <MatrixTiles matrices={matrices} />}
         {flow && (
           <ol className="flex flex-wrap gap-2" aria-label="Calculation flow">
