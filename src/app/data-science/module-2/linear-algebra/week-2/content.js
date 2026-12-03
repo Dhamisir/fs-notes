@@ -212,6 +212,7 @@ export const topics = [
 export const theoryTest = [
   {
     marks: 4,
+    id: "exam-1",
     question: "For A = [[2, 0, 0], [0, 3, 0], [0, 0, 5]], state its dimensions and entry count, find a₂₂, and classify it among diagonal, identity, symmetric, and upper or lower triangular.",
     answer: [
       "There are 3 rows and 3 columns, so A is 3 × 3 with 3 × 3 = 9 entries. [1 mark]",
@@ -222,6 +223,7 @@ export const theoryTest = [
   },
   {
     marks: 4,
+    id: "exam-2",
     question: "For A = [[1, 2], [0, 3]] and B = [[2, 1], [1, 0]], calculate 2A − B and AB, showing the calculations.",
     answer: [
       "Double each entry: 2A = [[2, 4], [0, 6]]. [1 mark]",
@@ -232,6 +234,7 @@ export const theoryTest = [
   },
   {
     marks: 4,
+    id: "exam-3",
     question: "For A = [[2, 1], [3, 2]], find Aᵀ and det(A). Classify A as singular or nonsingular and find its inverse if it exists.",
     answer: [
       "Turn columns [2, 3] and [1, 2] into rows: Aᵀ = [[2, 3], [1, 2]]. [1 mark]",
@@ -242,6 +245,7 @@ export const theoryTest = [
   },
   {
     marks: 4,
+    id: "exam-4",
     question: "Find det(A) for A = [[2, 1, 0], [1, 3, 1], [0, 2, 4]] using the first row. Then state det(Aᵀ).",
     answer: [
       "First term: 2 × (3 × 4 − 1 × 2) = 2 × 10 = 20. [1 mark]",
@@ -252,6 +256,7 @@ export const theoryTest = [
   },
   {
     marks: 4,
+    id: "exam-5",
     question: "Calculate A² for A = [[1, 2], [0, 1]]. Separately, apply S = [[2, 0], [0, 3]] to the point (2, 1) and explain the geometric change.",
     answer: [
       "The first row of A² is [1 × 1 + 2 × 0, 1 × 2 + 2 × 1] = [1, 4]. [1 mark]",

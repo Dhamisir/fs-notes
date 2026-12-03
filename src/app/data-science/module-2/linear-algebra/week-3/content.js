@@ -278,6 +278,7 @@ export const topics = [
 export const theoryTest = [
   {
     marks: 4,
+    id: "exam-1",
     question: "For x + 2y − z = 4, 2x − y + 3z = 9, and −x + 3y + 2z = −2, write the coefficient matrix, unknown and constant columns, and augmented matrix.",
     answer: [
       "Read across each equation in x, y, z order: A = [[1, 2, −1], [2, −1, 3], [−1, 3, 2]]. [1 mark]",
@@ -288,6 +289,7 @@ export const theoryTest = [
   },
   {
     marks: 4,
+    id: "exam-2",
     question: "Solve x + y + z = 6, 2x + 3y + z = 11, and x + 2y + 3z = 14 by Gaussian elimination and back-substitution. Show the row operations.",
     answer: [
       "Write the augmented rows [1, 1, 1 | 6], [2, 3, 1 | 11], and [1, 2, 3 | 14]. [1 mark]",
@@ -298,6 +300,7 @@ export const theoryTest = [
   },
   {
     marks: 4,
+    id: "exam-3",
     question: "Compare x + 2y = 3 and 2x + 4y = b for b = 6 and b = 9. Give both ranks and classify each system.",
     answer: [
       "Use R₂ ← R₂ − 2R₁ to get [0, 0 | b − 6]. The coefficient rank is 1 in both cases. [1 mark]",
@@ -308,6 +311,7 @@ export const theoryTest = [
   },
   {
     marks: 4,
+    id: "exam-4",
     question: "Factor A = [[2, 1], [4, 3]] as LU, and use the factors to solve Ax = [5, 11]ᵀ.",
     answer: [
       "The multiplier is 4/2 = 2. Use R₂ ← R₂ − 2R₁ to obtain U = [[2, 1], [0, 1]]. [1 mark]",
@@ -318,6 +322,7 @@ export const theoryTest = [
   },
   {
     marks: 4,
+    id: "exam-5",
     question: "Explain partial pivoting, define a homogeneous system, state the costs of forward elimination and back-substitution, and say what the normal equation solves for.",
     answer: [
       "Partial pivoting swaps in the row with the largest absolute entry in the current pivot column from the current row down. [1 mark]",

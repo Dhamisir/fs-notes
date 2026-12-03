@@ -292,6 +292,7 @@ export const theoryTest = [
   },
   {
     marks: 4,
+    id: "exam-2",
     question: "For u = (3, −1) and v = (−2, 4), calculate u − v and 2u + 3v. Does the span of u and v form a line or the full plane? Explain.",
     answer: [
       "Subtract matching entries: u − v = (3 − (−2), −1 − 4) = (5, −5). [1 mark]",
@@ -302,6 +303,7 @@ export const theoryTest = [
   },
   {
     marks: 4,
+    id: "exam-3",
     question: "For u = (3, 1) and v = (1, 2), calculate the dot product and cosine similarity. Classify the angle.",
     answer: [
       "Find the dot product: u · v = 3 × 1 + 1 × 2 = 5. [1 mark]",
@@ -312,6 +314,7 @@ export const theoryTest = [
   },
   {
     marks: 4,
+    id: "exam-4",
     question: "Project u = (4, 1) onto v = (1, 1). Verify that the difference between u and its projection is perpendicular to v.",
     answer: [
       "Compute both dot products: u · v = 4 × 1 + 1 × 1 = 5, and v · v = 1 × 1 + 1 × 1 = 2. [1 mark]",
@@ -322,6 +325,7 @@ export const theoryTest = [
   },
   {
     marks: 4,
+    id: "exam-5",
     question: "Find u × v and the area of the parallelogram for u = (2, 0, 0) and v = (1, 3, 0). What is v × u?",
     answer: [
       "Substitute into the component formula: u × v = (0 × 0 − 0 × 3, 0 × 1 − 2 × 0, 2 × 3 − 0 × 1). [1 mark]",

@@ -23,7 +23,7 @@ export function VectorMagnitudeSolution() {
   const ordered = swapped ? [components[1], components[0], components[2]] : components;
 
   return (
-    <section className="mt-3 space-y-4 rounded-xl border bg-card p-3 sm:p-5" aria-label="Interactive worked solution">
+    <section className="space-y-4 rounded-xl border bg-card p-3 sm:p-5" aria-label="Interactive worked solution">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-lg font-semibold">Work through the solution</h3>
         <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-semibold">Step {stage + 1} of 4 · 1 mark</span>

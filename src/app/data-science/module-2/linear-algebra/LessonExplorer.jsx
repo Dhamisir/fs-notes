@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { cn } from "@/lib/utils";
 
 const colors = [
@@ -86,16 +86,20 @@ function MatrixTiles({ matrices }) {
   );
 }
 
-export function LessonExplorer({ exploration }) {
+export function LessonExplorer({ exploration, solution = false }) {
+  const titleId = useId();
   const [selected, setSelected] = useState(0);
   const { prompt, options, extent = 4 } = exploration;
-  const { result, explanation, matrices, vectors } = options[selected];
+  const { result, explanation, matrices, vectors, flow } = options[selected];
+  const Heading = solution ? "h3" : "h2";
 
   return (
-    <section aria-labelledby="lesson-explorer" className="rounded-2xl border bg-card p-3 sm:p-6">
-      <h2 id="lesson-explorer" className="text-2xl font-semibold tracking-tight">Explore the idea</h2>
-      <p className="mt-2 text-muted-foreground">{prompt}</p>
-      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Choose an example">
+    <section aria-labelledby={titleId} className={cn("rounded-2xl border bg-card p-3", solution ? "sm:p-4" : "sm:p-6")}>
+      <Heading id={titleId} className={cn("font-semibold tracking-tight", solution ? "text-lg" : "text-2xl")}>
+        {solution ? "Visual walkthrough" : "Explore the idea"}
+      </Heading>
+      <p className="mt-2 text-sm text-muted-foreground">{prompt ?? "Choose a step to see how the answer is built."}</p>
+      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={solution ? "Solution steps" : "Choose an example"}>
         {options.map(({ label }, index) => (
           <button
             key={label}
@@ -111,12 +115,25 @@ export function LessonExplorer({ exploration }) {
           </button>
         ))}
       </div>
-      <div className={cn("mt-4 grid items-center gap-4", (vectors || matrices) && "lg:grid-cols-2")}>
+      <div className={cn("mt-4 grid items-center gap-4", !solution && (vectors || matrices) && "lg:grid-cols-2")}>
         {vectors && <VectorPlot vectors={vectors} extent={extent} />}
         {matrices && <MatrixTiles matrices={matrices} />}
+        {flow && (
+          <ol className="flex flex-wrap gap-2" aria-label="Calculation flow">
+            {flow.map(([label, value], index) => (
+              <li key={label} className="flex max-w-full items-center gap-2">
+                {index > 0 && <span aria-hidden="true" className="shrink-0 text-muted-foreground">→</span>}
+                <div className="min-w-0 rounded-lg border bg-sky-50 px-2 py-1.5 dark:bg-sky-950">
+                  <p className="text-xs font-medium">{label}</p>
+                  <p className="font-mono text-sm font-semibold wrap-break-word">{value}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        )}
         <div role="status" aria-atomic="true" className="min-w-0 rounded-xl border bg-muted/40 p-4">
           <p className="font-mono text-base font-bold wrap-break-word whitespace-pre-line">{result}</p>
-          <p className="mt-2 text-sm leading-relaxed">{explanation}</p>
+          {explanation && <p className="mt-2 text-sm leading-relaxed">{explanation}</p>}
         </div>
       </div>
     </section>

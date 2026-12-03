@@ -312,6 +312,7 @@ export const topics = [
 export const theoryTest = [
   {
     marks: 4,
+    id: "exam-1",
     question: "For x + y + z = 0 and 2x + 2y + 2z = 0, write the coefficient rows, parameterize all solutions, and give a trivial and a non-trivial solution.",
     answer: [
       "The coefficient rows are [1, 1, 1] and [2, 2, 2], with both constants zero. [1 mark]",
@@ -322,6 +323,7 @@ export const theoryTest = [
   },
   {
     marks: 4,
+    id: "exam-2",
     question: "Use elementary row operations to solve x + 2y − z = 1, 2x + 4y + z = 5, and x + 2y + 2z = 4.",
     answer: [
       "Start with [1, 2, −1 | 1], [2, 4, 1 | 5], and [1, 2, 2 | 4]. [1 mark]",
@@ -332,6 +334,7 @@ export const theoryTest = [
   },
   {
     marks: 4,
+    id: "exam-3",
     question: "For x + y + z = 4 and 2x + y + 3z = 7, find a particular solution, a homogeneous solution family, and the full solution.",
     answer: [
       "Subtract the first equation from the second to get x + 2z = 3. Set z = 0, giving x = 3 and y = 1. [1 mark]",
@@ -342,6 +345,7 @@ export const theoryTest = [
   },
   {
     marks: 4,
+    id: "exam-4",
     question: "For A with rows [1, 2, 0, 1], [2, 4, 1, 3], and [1, 2, 1, 2], row-reduce and calculate rank and nullity. Verify the theorem.",
     answer: [
       "Apply R₂ ← R₂ − 2R₁ and R₃ ← R₃ − R₁. Both updated rows are [0, 0, 1, 1]. [1 mark]",
@@ -352,6 +356,7 @@ export const theoryTest = [
   },
   {
     marks: 4,
+    id: "exam-5",
     question: "Compare the solution geometry of x + y = 0 and x + y = 2. Explain what rank and nullity tell you when data columns are dependent.",
     answer: [
       "For x + y = 0, the solutions are t(−1, 1), a line through the origin. [1 mark]",

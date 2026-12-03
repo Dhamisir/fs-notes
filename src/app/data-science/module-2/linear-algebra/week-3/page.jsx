@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import { WeekOverview } from "../WeekOverview";
+import { answerVisuals } from "./answer-visuals";
 import { theoryTest, topics, weekPath } from "./content";
 
 const title = "Week 3 — Systems of Linear Equations";
@@ -11,5 +12,14 @@ export const metadata = pageMetadata({
 });
 
 export default function WeekThreePage() {
-  return <WeekOverview weekLabel="Week 3" title={title} weekPath={weekPath} topics={topics} theoryTest={theoryTest} />;
+  return (
+    <WeekOverview
+      weekLabel="Week 3"
+      title={title}
+      weekPath={weekPath}
+      topics={topics}
+      theoryTest={theoryTest}
+      answerVisuals={answerVisuals}
+    />
+  );
 }

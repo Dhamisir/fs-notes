@@ -13,8 +13,9 @@ export function PracticeQuestion({ question, answer, marks, children }) {
           <span className="hidden group-open:inline">Hide answer</span>
           <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
         </summary>
-        {children ?? (
-          <div className="mt-3 rounded-xl border border-sky-200 bg-sky-50 p-2.5 dark:border-sky-800 dark:bg-sky-950/50 sm:p-4">
+        <div className={children ? "mt-3 grid items-start gap-3 xl:grid-cols-2" : "mt-3"}>
+          {children && <div className="min-w-0">{children}</div>}
+          <div className="min-w-0 rounded-xl border border-sky-200 bg-sky-50 p-2.5 dark:border-sky-800 dark:bg-sky-950/50 sm:p-4">
             <h3 className="mb-3 font-semibold text-sky-950 dark:text-sky-100">{marks ? "Worked solution and marks" : "Worked answer"}</h3>
             <ol className="space-y-2" role="list">
               {answer.map((step, index) => {
@@ -26,7 +27,7 @@ export function PracticeQuestion({ question, answer, marks, children }) {
                     <span className="grid size-6 place-items-center rounded-md bg-sky-100 text-xs font-bold text-sky-900 dark:bg-sky-900 dark:text-sky-100">
                       <span className="sr-only">Step </span>{index + 1}
                     </span>
-                    <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+                    <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-2">
                       <p className="min-w-0 wrap-break-word whitespace-pre-line">{explanation}</p>
                       {award && (
                         <span className="shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-100">
@@ -39,7 +40,7 @@ export function PracticeQuestion({ question, answer, marks, children }) {
               })}
             </ol>
           </div>
-        )}
+        </div>
       </details>
     </div>
   );

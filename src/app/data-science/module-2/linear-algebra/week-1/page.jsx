@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import { WeekOverview } from "../WeekOverview";
+import { answerVisuals } from "./answer-visuals";
 import { VectorMagnitudeSolution } from "./VectorMagnitudeSolution";
 import { theoryTest, topics, weekPath } from "./content";
 
@@ -19,6 +20,7 @@ export default function WeekOnePage() {
       weekPath={weekPath}
       topics={topics}
       theoryTest={theoryTest}
+      answerVisuals={answerVisuals}
       solutions={{ "vector-magnitude-and-unit-vector": <VectorMagnitudeSolution /> }}
     />
   );

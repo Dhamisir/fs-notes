@@ -3,7 +3,7 @@ import { FormulaBlock } from "@/components/notes/FormulaBlock";
 import { PracticeQuestion } from "@/components/notes/PracticeQuestion";
 import { LessonExplorer } from "./LessonExplorer";
 
-export function TopicLesson({ lesson, nextTopic, weekLabel, weekPath, exploration, children }) {
+export function TopicLesson({ lesson, nextTopic, weekLabel, weekPath, exploration, answerVisual, children }) {
   const { title, theory, formula, comparison, example, question, answer } = lesson;
 
   return (
@@ -56,7 +56,9 @@ export function TopicLesson({ lesson, nextTopic, weekLabel, weekPath, exploratio
       )}
       <section aria-labelledby="topic-check" className="space-y-2">
         <h2 id="topic-check" className="text-xl font-semibold">Topic check</h2>
-        <PracticeQuestion question={question} answer={answer} />
+        <PracticeQuestion question={question} answer={answer}>
+          <LessonExplorer key={lesson.id} exploration={answerVisual} solution />
+        </PracticeQuestion>
       </section>
       <nav aria-label={`Continue ${weekLabel}`} className="border-t pt-4">
         <Link

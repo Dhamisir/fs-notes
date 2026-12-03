@@ -2,8 +2,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FormulaBlock } from "@/components/notes/FormulaBlock";
 import { PracticeQuestion } from "@/components/notes/PracticeQuestion";
+import { LessonExplorer } from "./LessonExplorer";
 
-export function WeekOverview({ weekLabel, title, weekPath, topics, theoryTest, solutions }) {
+export function WeekOverview({ weekLabel, title, weekPath, topics, theoryTest, answerVisuals, solutions }) {
   return (
     <div className="flex flex-col gap-7">
       <header className="flex flex-col items-start gap-4">
@@ -40,7 +41,9 @@ export function WeekOverview({ weekLabel, title, weekPath, topics, theoryTest, s
         <ol className="list-decimal space-y-3 pl-6 marker:font-semibold">
           {theoryTest.map(({ id, marks, question, answer }) => (
             <li key={question}>
-              <PracticeQuestion marks={marks} question={question} answer={answer}>{solutions?.[id]}</PracticeQuestion>
+              <PracticeQuestion marks={marks} question={question} answer={answer}>
+                {solutions?.[id] ?? <LessonExplorer exploration={answerVisuals[id]} solution />}
+              </PracticeQuestion>
             </li>
           ))}
         </ol>
