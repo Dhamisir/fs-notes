@@ -54,6 +54,11 @@ export default function LinearAlgebraPage() {
           description: "Applications of Linear Algebra",
           href: "/data-science/module-2/linear-algebra/week-8",
         },
+        {
+          title: "Graded Assignment 1",
+          description: "Six questions with worked solutions and interactive visuals",
+          href: "/data-science/module-2/linear-algebra/assignment-1",
+        },
       ]}
     />
   );

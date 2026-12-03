@@ -120,11 +120,63 @@ function PixelGrid({ pixels }) {
   );
 }
 
+function BarChart({ bars }) {
+  return (
+    <ul className="space-y-2">
+      {bars.map(([label, percentage]) => (
+        <li key={label}>
+          <div className="flex justify-between gap-2 text-xs font-medium">
+            <span>{label}</span><span>{percentage}%</span>
+          </div>
+          <div aria-hidden="true" className="mt-1 h-2.5 overflow-hidden rounded-full bg-muted">
+            <div className="h-full rounded-full bg-sky-600 dark:bg-sky-400" style={{ width: `${percentage}%` }} />
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function CurvePlot({ graph }) {
+  const { points, curves, caption } = graph;
+  const x = (value) => 30 + value * 64;
+  const y = (value) => 156 - value * 16;
+
+  return (
+    <figure>
+      <svg aria-hidden="true" viewBox="0 0 280 182" className="mx-auto w-full max-w-72 rounded-lg border bg-background">
+        <path d="M30 12V156H254" fill="none" className="stroke-muted-foreground" />
+        {[1, 2, 3].map((tick) => (
+          <text key={tick} x={x(tick)} y="174" textAnchor="middle" className="fill-muted-foreground text-xs">{tick}</text>
+        ))}
+        {[2, 4, 6, 8].map((tick) => (
+          <text key={tick} x="22" y={y(tick) + 4} textAnchor="end" className="fill-muted-foreground text-xs">{tick}</text>
+        ))}
+        <text x="258" y="162" className="fill-muted-foreground text-xs">x</text>
+        <text x="14" y="17" className="fill-muted-foreground text-xs">y</text>
+        {curves?.map((curve, index) => (
+          <polyline
+            key={index}
+            points={curve.map(([a, b]) => `${x(a)},${y(b)}`).join(" ")}
+            fill="none"
+            strokeWidth="2"
+            className={["stroke-sky-600", "stroke-violet-600", "stroke-emerald-600"][index]}
+          />
+        ))}
+        {points.map(([a, b]) => (
+          <circle key={`${a}-${b}`} cx={x(a)} cy={y(b)} r="4" className="fill-foreground" />
+        ))}
+      </svg>
+      <figcaption className="mt-2 text-center text-xs">{caption}</figcaption>
+    </figure>
+  );
+}
+
 export function LessonExplorer({ exploration, solution = false }) {
   const titleId = useId();
   const [selected, setSelected] = useState(0);
   const { prompt, options, extent = 4 } = exploration;
-  const { result, explanation, matrices, vectors, flow, ellipse, pixels } = options[selected];
+  const { result, explanation, matrices, vectors, flow, ellipse, pixels, bars, graph } = options[selected];
   const Heading = solution ? "h3" : "h2";
 
   return (
@@ -152,6 +204,8 @@ export function LessonExplorer({ exploration, solution = false }) {
       <div className={cn("mt-4 grid items-center gap-4", !solution && (vectors || matrices || pixels) && "lg:grid-cols-2")}>
         {vectors && <VectorPlot vectors={vectors} extent={extent} ellipse={ellipse} />}
         {pixels && <PixelGrid pixels={pixels} />}
+        {bars && <BarChart bars={bars} />}
+        {graph && <CurvePlot graph={graph} />}
         {matrices && <MatrixTiles matrices={matrices} />}
         {flow && (
           <ol className="flex flex-wrap gap-2" aria-label="Calculation flow">
