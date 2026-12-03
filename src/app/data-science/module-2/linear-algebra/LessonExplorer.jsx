@@ -19,7 +19,7 @@ function VectorPlot({ vectors, extent }) {
         <div className="absolute inset-x-0 top-1/2 border-t border-muted-foreground/50" />
         <span className="absolute right-2 top-1/2 text-xs text-muted-foreground">x</span>
         <span className="absolute top-1 left-[52%] text-xs text-muted-foreground">y</span>
-        {vectors.map(({ label, from = [0, 0], to }, index) => {
+        {vectors.map(({ label, from = [0, 0], to, line }, index) => {
           const [dx, dy] = [to[0] - from[0], to[1] - from[1]];
           const length = Math.hypot(dx, dy);
           return length ? (
@@ -33,7 +33,7 @@ function VectorPlot({ vectors, extent }) {
                 transform: `rotate(${Math.atan2(-dy, dx)}rad)`,
               }}
             >
-              <span className="absolute right-0 top-1/2 size-2 -translate-y-1/2 rotate-45 border-t-2 border-r-2 border-current" />
+              {!line && <span className="absolute right-0 top-1/2 size-2 -translate-y-1/2 rotate-45 border-t-2 border-r-2 border-current" />}
             </div>
           ) : (
             <span

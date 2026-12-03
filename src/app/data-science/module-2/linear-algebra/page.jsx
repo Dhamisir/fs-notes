@@ -24,6 +24,11 @@ export default function LinearAlgebraPage() {
           description: "Matrix Algebra",
           href: "/data-science/module-2/linear-algebra/week-2",
         },
+        {
+          title: "Week 3",
+          description: "Systems of Linear Equations",
+          href: "/data-science/module-2/linear-algebra/week-3",
+        },
       ]}
     />
   );
