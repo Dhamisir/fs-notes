@@ -12,7 +12,10 @@ export default function FundamentalsPage() {
       title={title}
       backHref="/data-science/module-2"
       backLabel="Module 2"
-      entries={[{ title: "Week 1", description: "Types of Data and Datasets", href: `${path}/week-1` }]}
+      entries={[
+        { title: "Week 1", description: "Types of Data and Datasets", href: `${path}/week-1` },
+        { title: "Week 2", description: "Data Quality & Issues", href: `${path}/week-2` },
+      ]}
     />
   );
 }

@@ -2,24 +2,22 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
-import { LessonExplorer } from "../../linear-algebra/LessonExplorer";
-import { answerVisuals, explorations, topics } from "./content";
+import { LessonExplorer } from "../linear-algebra/LessonExplorer";
 
 const activities = [
   { id: "theory-test", title: "Theory assessment", detail: "20 marks" },
   { id: "lab", title: "Pandas lab" },
   { id: "practical-test", title: "Practical assessment", detail: "20 marks" },
 ];
-const firstTopic = topics[0].id;
 
-function readSelection() {
+function readSelection(topics) {
   const fragment = window.location.hash.slice(1);
   const topic = topics.find(({ id }) => fragment === `topic-${id}`);
-  return topic?.id ?? activities.find(({ id }) => fragment === id)?.id ?? firstTopic;
+  return topic?.id ?? activities.find(({ id }) => fragment === id)?.id ?? topics[0].id;
 }
 
-export function StudyGuide({ theoryTest, pandasLab, practicalTest }) {
-  const [selected, setSelected] = useState(firstTopic);
+export function StudyGuide({ weekLabel, topics, explorations, answerVisuals, theoryTest, pandasLab, practicalTest }) {
+  const [selected, setSelected] = useState(topics[0].id);
   const [completed, setCompleted] = useState([]);
   const [drafts, setDrafts] = useState({});
   const [attempts, setAttempts] = useState({});
@@ -31,7 +29,7 @@ export function StudyGuide({ theoryTest, pandasLab, practicalTest }) {
 
   useEffect(() => {
     function syncSelection() {
-      setSelected(readSelection());
+      setSelected(readSelection(topics));
       setMenuOpen(false);
     }
 
@@ -42,7 +40,7 @@ export function StudyGuide({ theoryTest, pandasLab, practicalTest }) {
       window.removeEventListener("popstate", syncSelection);
       window.removeEventListener("hashchange", syncSelection);
     };
-  }, []);
+  }, [topics]);
 
   useEffect(() => {
     if (focusHeading.current) {
@@ -122,7 +120,7 @@ export function StudyGuide({ theoryTest, pandasLab, practicalTest }) {
           />
         </div>
 
-        <nav id="study-roadmap" aria-label="Week 1 roadmap" className={`${menuOpen ? "block" : "hidden"} border-t p-2.5 lg:block`}>
+        <nav id="study-roadmap" aria-label={`${weekLabel} roadmap`} className={`${menuOpen ? "block" : "hidden"} border-t p-2.5 lg:block`}>
           <ol className="space-y-1">
             {topics.map(({ id, title }, position) => {
               const current = selected === id;
