@@ -6,7 +6,7 @@ import { LessonExplorer } from "../linear-algebra/LessonExplorer";
 
 const activities = [
   { id: "theory-test", title: "Theory assessment", detail: "20 marks" },
-  { id: "lab", title: "Pandas lab" },
+  { id: "lab" },
   { id: "practical-test", title: "Practical assessment", detail: "20 marks" },
 ];
 
@@ -16,7 +16,7 @@ function readSelection(topics) {
   return topic?.id ?? activities.find(({ id }) => fragment === id)?.id ?? topics[0].id;
 }
 
-export function StudyGuide({ weekLabel, topics, explorations, answerVisuals, theoryTest, pandasLab, practicalTest }) {
+export function StudyGuide({ weekLabel, topics, explorations, answerVisuals, theoryTest, pandasLab, practicalTest, labTitle = "Pandas lab" }) {
   const [selected, setSelected] = useState(topics[0].id);
   const [completed, setCompleted] = useState([]);
   const [drafts, setDrafts] = useState({});
@@ -144,7 +144,7 @@ export function StudyGuide({ weekLabel, topics, explorations, answerVisuals, the
               <li key={id}>
                 <a href={`#${id}`} onClick={(event) => jump(event, id, `#${id}`)} aria-current={selected === id ? "page" : undefined}
                   className={`block rounded-lg px-3 py-2 text-sm ${selected === id ? "bg-teal-50 font-semibold text-teal-950 dark:bg-teal-950 dark:text-teal-100" : "hover:bg-muted"}`}>
-                  {title}
+                  {title ?? labTitle}
                 </a>
               </li>
             ))}
@@ -155,7 +155,7 @@ export function StudyGuide({ weekLabel, topics, explorations, answerVisuals, the
       <section key={selected} aria-labelledby="study-heading" className="min-w-0 space-y-4">
         <header className="rounded-2xl border border-teal-200 bg-teal-50/70 p-4 dark:border-teal-900 dark:bg-teal-950/40 sm:p-6">
           {(topic || activity.detail) && <p className="mb-1 text-sm font-medium text-teal-800 dark:text-teal-200">{topic ? `Topic ${index + 1} of ${topics.length}` : activity.detail}</p>}
-          <h2 ref={headingRef} id="study-heading" tabIndex={-1} className="scroll-mt-5 text-2xl font-semibold tracking-tight sm:text-3xl">{topic?.title ?? activity.title}</h2>
+          <h2 ref={headingRef} id="study-heading" tabIndex={-1} className="scroll-mt-5 text-2xl font-semibold tracking-tight sm:text-3xl">{topic?.title ?? activity.title ?? labTitle}</h2>
           {selected === "theory-test" && allDone && <p className="mt-2 text-sm">All topics complete. Try the combined assessment when you’re ready.</p>}
         </header>
 

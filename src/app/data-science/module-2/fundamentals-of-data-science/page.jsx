@@ -15,6 +15,7 @@ export default function FundamentalsPage() {
       entries={[
         { title: "Week 1", description: "Types of Data and Datasets", href: `${path}/week-1` },
         { title: "Week 2", description: "Data Quality & Issues", href: `${path}/week-2` },
+        { title: "Week 3", description: "Data Ethics & Privacy Considerations", href: `${path}/week-3` },
       ]}
     />
   );

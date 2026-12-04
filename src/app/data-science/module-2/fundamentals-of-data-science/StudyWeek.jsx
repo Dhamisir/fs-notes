@@ -5,7 +5,7 @@ import { StudyGuide } from "./StudyGuide";
 
 const subjectPath = "/data-science/module-2/fundamentals-of-data-science";
 
-export function StudyWeek({ title, weekLabel, content, labIntro, practicalIntro }) {
+export function StudyWeek({ title, weekLabel, content, labIntro, labTitle, practicalIntro }) {
   const { topics, explorations, answerVisuals, questions, examVisuals, lab, exercise, tasks } = content;
   return (
     <main data-smooth-scroll className="mx-auto flex max-w-6xl flex-col gap-7 px-3 py-6 sm:px-5 sm:py-8">
@@ -15,6 +15,7 @@ export function StudyWeek({ title, weekLabel, content, labIntro, practicalIntro 
       </header>
       <StudyGuide
         weekLabel={weekLabel}
+        labTitle={labTitle}
         topics={topics}
         explorations={explorations}
         answerVisuals={answerVisuals}
