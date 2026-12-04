@@ -1,14 +1,13 @@
-import { createTopicPage } from "../../../linear-algebra/createTopicPage";
-import { answerVisuals, explorations, topics } from "../content";
+import { notFound, permanentRedirect } from "next/navigation";
+import { topics } from "../content";
 
-const topicPage = createTopicPage({
-  topics,
-  weekPath: "/data-science/module-2/fundamentals-of-data-science/week-1",
-  weekLabel: "Week 1",
-  explorations,
-  answerVisuals,
-});
+export function generateStaticParams() {
+  return topics.map(({ id }) => ({ topic: id }));
+}
 
-export const generateStaticParams = topicPage.generateStaticParams;
-export const generateMetadata = topicPage.generateMetadata;
-export default topicPage.TopicPage;
+export default async function TopicPage({ params }) {
+  const { topic } = await params;
+  if (!topics.some(({ id }) => id === topic)) notFound();
+
+  permanentRedirect(`/data-science/module-2/fundamentals-of-data-science/week-1#topic-${topic}`);
+}
