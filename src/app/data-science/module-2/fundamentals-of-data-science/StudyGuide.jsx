@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import { FormulaBlock } from "@/components/notes/FormulaBlock";
 import { LessonExplorer } from "../linear-algebra/LessonExplorer";
 
 const activities = [
@@ -165,6 +166,7 @@ export function StudyGuide({ weekLabel, topics, explorations, answerVisuals, the
             <section className="space-y-3 rounded-2xl border bg-card p-4 sm:p-6">
               <h3 className="text-lg font-semibold">Exam notes</h3>
               {topic.theory.map((note) => <p key={note} className="leading-relaxed">{note}</p>)}
+              {topic.formula && <FormulaBlock formula={topic.formula} />}
               <details className="border-t pt-3">
                 <summary className="cursor-pointer text-sm font-semibold">Show the worked example</summary>
                 <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
