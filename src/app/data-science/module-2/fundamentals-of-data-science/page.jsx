@@ -1,0 +1,18 @@
+import { ModuleIndex } from "../../ModuleIndex";
+import { pageMetadata } from "@/lib/seo";
+
+const path = "/data-science/module-2/fundamentals-of-data-science";
+const title = "Fundamentals of Data Science";
+
+export const metadata = pageMetadata({ title, description: "Weekly theory and practical revision for Fundamentals of Data Science.", path });
+
+export default function FundamentalsPage() {
+  return (
+    <ModuleIndex
+      title={title}
+      backHref="/data-science/module-2"
+      backLabel="Module 2"
+      entries={[{ title: "Week 1", description: "Types of Data and Datasets", href: `${path}/week-1` }]}
+    />
+  );
+}
