@@ -5,7 +5,6 @@ import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { LessonExplorer } from "../../linear-algebra/LessonExplorer";
 import { answerVisuals, explorations, topics } from "./content";
 
-const progressKey = "fs-notes:fundamentals:week-1:completed";
 const activities = [
   { id: "theory-test", title: "Theory assessment", detail: "20 marks" },
   { id: "lab", title: "Pandas lab" },
@@ -37,12 +36,6 @@ export function StudyGuide({ theoryTest, pandasLab, practicalTest }) {
     }
 
     syncSelection();
-    try {
-      const saved = JSON.parse(localStorage.getItem(progressKey) ?? "[]");
-      if (Array.isArray(saved)) setCompleted(topics.filter(({ id }) => saved.includes(id)).map(({ id }) => id));
-    } catch {
-      // The guide still works when local storage is unavailable.
-    }
     window.addEventListener("popstate", syncSelection);
     window.addEventListener("hashchange", syncSelection);
     return () => {
@@ -98,15 +91,7 @@ export function StudyGuide({ theoryTest, pandasLab, practicalTest }) {
   }
 
   function continueLesson() {
-    if (!isComplete) {
-      const updated = [...completed, selected];
-      setCompleted(updated);
-      try {
-        localStorage.setItem(progressKey, JSON.stringify(updated));
-      } catch {
-        // Keep progress in memory if local storage is unavailable.
-      }
-    }
+    if (!isComplete) setCompleted((previous) => [...previous, selected]);
     select(next, topics[index + 1] ? `#topic-${next}` : `#${next}`);
   }
 
