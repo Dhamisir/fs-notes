@@ -17,6 +17,7 @@ export default function FundamentalsPage() {
         { title: "Week 2", description: "Data Quality & Issues", href: `${path}/week-2` },
         { title: "Week 3", description: "Data Ethics & Privacy Considerations", href: `${path}/week-3` },
         { title: "Week 4", description: "Data Models", href: `${path}/week-4` },
+        { title: "Week 5", description: "Representing Data", href: `${path}/week-5` },
       ]}
     />
   );
