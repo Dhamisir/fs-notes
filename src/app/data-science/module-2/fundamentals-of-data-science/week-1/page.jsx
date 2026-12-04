@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { CodeViewer } from "@/components/code/CodeViewer";
-import { PracticeQuestion } from "@/components/notes/PracticeQuestion";
+import { VisualPracticeQuestion } from "../../linear-algebra/VisualPracticeQuestion";
 import { pageMetadata } from "@/lib/seo";
-import { theory, questions, lab, exercise, tasks } from "./content";
+import { topics, questions, lab, exercise, tasks, examVisuals } from "./content";
 
 const title = "Week 1 — Types of Data and Datasets";
 const subjectPath = "/data-science/module-2/fundamentals-of-data-science";
@@ -27,24 +27,19 @@ export default function WeekOnePage() {
       </nav>
       <section id="theory" className="scroll-mt-6 space-y-3">
         <h2 className="text-xl font-semibold">Theory</h2>
-        {theory.map(([topic, note, examples]) => (
-          <details key={topic} className="rounded-xl border bg-card p-4" open={topic === theory[0][0]}>
-            <summary className="cursor-pointer font-semibold">{topic}</summary>
-            <p className="my-3 leading-relaxed">{note}</p>
-            <dl className="grid gap-2 sm:grid-cols-2">
-              {examples.map(([term, example]) => (
-                <div key={term} className="rounded-lg bg-muted p-3 text-sm">
-                  <dt className="font-semibold">{term}</dt>
-                  <dd className="mt-1">{example}</dd>
-                </div>
-              ))}
-            </dl>
-          </details>
-        ))}
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {topics.map(({ id, title }) => (
+            <li key={id}>
+              <Link href={`${subjectPath}/week-1/${id}`} className="block rounded-xl border bg-card p-4 font-semibold hover:border-primary">
+                {title}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
       <section id="theory-test" className="scroll-mt-6 space-y-3">
         <h2 className="text-xl font-semibold">Theory assessment · 20 marks</h2>
-        {questions.map(([marks, question, answer]) => <PracticeQuestion key={question} marks={marks} question={question} answer={answer} />)}
+        {questions.map(([marks, question, answer], index) => <VisualPracticeQuestion key={question} marks={marks} question={question} answer={answer} exploration={examVisuals[index]} />)}
       </section>
       <section id="lab" className="scroll-mt-6 space-y-4">
         <h2 className="text-xl font-semibold">Pandas lab</h2>

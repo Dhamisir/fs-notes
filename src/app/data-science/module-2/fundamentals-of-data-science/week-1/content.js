@@ -1,17 +1,23 @@
-export const theory = [
-  ["Data to decisions", "Data are raw observations. Information organizes them to show what happened. Insight identifies a pattern or explains what it means. A decision acts on that insight.", [
+const theory = [
+  ["data-to-decisions", "Data to decisions", "Data are raw observations. Information organizes them to show what happened. Insight identifies a pattern or explains what it means. A decision acts on that insight.", [
     ["Data", "Individual purchase records"], ["Information", "Shoppers aged 20–30 bought 500 pairs of shoes"], ["Insight", "Sports shoes were the most popular type in that group"], ["Decision", "Increase sports shoe inventory"],
   ]],
-  ["Structure and variable types", "Structured data follows a predefined schema, such as a sales table. Unstructured data, such as images, audio and free text, needs interpretation before it can fit a table. A dataset can contain a structured row with a free-text field.", [
+  ["structured-and-unstructured", "Structured and unstructured data", "Structured data follows a predefined schema. Images, audio and free-form text do not follow a fixed tabular schema. A structured record can still contain an unstructured field.", [
+    ["Structured", "A sales table has defined fields for product, price and date"], ["Unstructured", "A product photo stores pixels rather than named sales fields"], ["Together", "An order row can include a free-form customer comment"],
+  ]],
+  ["variable-types", "Variable types", "Quantities can be discrete counts or continuous measurements. Categories can be nominal or ordinal. Identify time series by the order of observations and text by its free-form content.", [
     ["Discrete", "Number of students, a count"], ["Continuous", "Height in centimeters, a measurement"], ["Nominal", "Country, an unordered category"], ["Ordinal", "Low, medium, high, ordered categories"], ["Time series", "Hourly temperatures, where observation order matters"], ["Text", "Free-form reviews or messages"],
   ]],
-  ["Real-world applications", "The type and quality of the available data shape what decisions you can make.", [
+  ["applications", "Real-world applications", "The type and quality of the available data shape what decisions you can make.", [
     ["Retail", "Customer segmentation, demand forecasting and recommendations"], ["Finance", "Fraud detection, credit scoring, algorithmic trading and risk modelling"], ["Healthcare", "Predicting readmissions, analyzing medical images and clinical trials, and drug discovery"],
   ]],
-  ["Metadata, meaning and storage", "Metadata describes a dataset, such as column names, types, units and missing-value counts. Semantics describes what the fields and values mean. An integer can store an ordered rating or a customer identifier, which have different meanings.", [
+  ["metadata-and-semantics", "Metadata and variable semantics", "Metadata describes the dataset. Semantics explains what the fields and values mean. Two integer columns can have very different meanings.", [
+    ["Metadata", "Rating is an integer field with allowed values from 1 to 5"], ["Semantics", "A rating of 5 means the customer was very satisfied"], ["Compare", "An integer customer ID identifies a person and has no rating order"],
+  ]],
+  ["storage-formats", "Spreadsheets, CSV and databases", "Choose the storage format based on how the data will be edited, exchanged or queried.", [
     ["Spreadsheet", "Review small tables, use formulas and make quick edits"], ["CSV", "Exchange a flat table as plain text. CSV itself has no fixed row limit"], ["Relational database", "Enforce schema and relationships and use SQL for filtering, joins and aggregations"],
   ]],
-  ["Data quality and key takeaways", "Inspect structure, meaning and quality before drawing conclusions. Garbage In, Garbage Out (GIGO) means unreliable input can produce unreliable output even when the analysis works correctly.", [
+  ["data-quality", "Data quality and key takeaways", "Inspect structure, meaning and quality before drawing conclusions. Garbage In, Garbage Out (GIGO) means unreliable input can produce unreliable output even when the analysis works correctly.", [
     ["Missing value", "A record has no age"], ["Outlier", "An extreme salary merits investigation"], ["Duplicate", "The same transaction appears twice"], ["Inconsistency", "One city is recorded under two spellings"], ["Bias", "A sample excludes an important group"],
   ]],
 ];
@@ -82,3 +88,79 @@ export const tasks = [
   [4, "Use the summary to find mean salary, median age and maximum experience."],
   [2, "Explain what info() reports and what describe() reports."],
 ];
+
+const checks = [
+  ["Daily temperatures are averaged. The hottest days cluster in mid-July. A shop orders more fans in June. Which stage is each?",
+    [["Summarize", "The daily readings are raw data. Their average is information because it summarizes those observations."],
+     ["Interpret", "The cluster of hottest days in mid-July is an insight because it identifies a pattern."],
+     ["Act", "Ordering more fans in June is a decision based on that pattern."]]],
+  ["An order record has a product ID, price and an audio message. Which parts are structured?",
+    [["Read the schema", "The order record is structured. Product ID and price have predefined fields."],
+     ["Inspect the attachment", "The audio content is unstructured. Keeping it in a table field does not turn the recording into tabular data."]]],
+  ["Classify attendance counts, temperatures measured in degrees, satisfaction levels and daily sales readings.",
+    [["Compare quantities", "Attendance counts are discrete. Temperature is continuous because it is measured on a scale."],
+     ["Check ordering", "Satisfaction levels are ordinal because the categories have a meaningful order."],
+     ["Check time", "Daily sales readings form a time series because their dates determine the observation order."]]],
+  ["A retailer wants to avoid stockouts and a bank wants to identify unusual payments. Match each goal to an application.",
+    [["Retail", "Demand forecasting estimates future product demand so the retailer can plan inventory."],
+     ["Finance", "Fraud detection flags unusual transaction patterns for review."]]],
+  ["A column called Rating contains integer values from 1 to 5. Which facts describe the field and what else should you verify?",
+    [["Read metadata", "The name, integer type and range describe how the column is stored."],
+     ["Read semantics", "Check what is being rated and whether 5 means high or low satisfaction. The numeric type cannot tell you that."]]],
+  ["Which format suits sharing a flat table, editing totals by hand and joining customer and order records?",
+    [["Exchange a table", "CSV works for exchanging rows and columns as plain text."],
+     ["Edit and calculate", "A spreadsheet supports manual edits and formulas for totals."],
+     ["Join records", "A database supports related tables and SQL joins between customer and order records."]]],
+  ["One sale is recorded twice and some buyers are absent from the sample. Explain the risks.",
+    [["Check duplicates", "The repeated sale inflates counts and can make demand look higher than it is."],
+     ["Check coverage", "Leaving out a group can bias conclusions toward the buyers included in the sample."],
+     ["Connect to GIGO", "A correct calculation can still produce a poor decision if the input data has these problems."]]],
+];
+
+export const topics = theory.map(([id, title, note, examples], index) => ({
+  id, title, theory: [note],
+  example: examples.map(([label, explanation]) => `${label} — ${explanation}.`),
+  question: checks[index][0],
+  answer: checks[index][1].map(([, explanation]) => explanation),
+}));
+
+export const explorations = Object.fromEntries(theory.map(([id,,, examples]) => [
+  id, { prompt: "Select an example to see how the concept applies.", options: examples.map(([label, example]) => ({
+    label, result: label, flow: [["Example", example]],
+  })) },
+]));
+
+const checkTakeaways = [
+  ["Readings → average", "Average → seasonal pattern", "Pattern → stock more fans"],
+  ["ID and price → defined fields", "Audio → free-form content"],
+  ["Counts vs measurements", "Ordered categories", "Observations indexed by time"],
+  ["Stockouts → predict demand", "Unusual payments → flag for review"],
+  ["Name, type and range", "Meaning and direction of the scale"],
+  ["Flat file", "Formulas and manual edits", "Related tables and joins"],
+  ["One sale counted twice", "Group missing from sample", "Biased input → unreliable decision"],
+];
+
+export const answerVisuals = Object.fromEntries(topics.map(({ id }, index) => [
+  id, { options: checks[index][1].map(([label, explanation], step) => ({
+    label, result: checkTakeaways[index][step], explanation,
+  })) },
+]));
+
+const examTakeaways = [
+  ["Transaction records", "Totals by age and product", "Sports shoes are popular", "Increase inventory"],
+  ["Sales table + customer database", "Photograph + voice recording"],
+  ["Orders → count · Weight → measurement", "City → unordered · Satisfaction → ordered", "Readings → time series · Reviews → text"],
+  ["Retail → demand", "Finance → fraud", "Healthcare → readmission"],
+  ["Field name, data type, range", "5 → high satisfaction"],
+  ["Schemas and relationships", "Filter, join and aggregate"],
+  ["Missing age · Extreme salary", "Duplicate transaction · Inconsistent spelling", "Excluded group → bias"],
+  ["Duplicate sales → inflated demand → overstock"],
+];
+
+export const examVisuals = questions.map(([, , answer], questionIndex) => ({
+  options: answer.map((line, index) => ({
+    label: `Step ${index + 1}`,
+    result: examTakeaways[questionIndex][index],
+    explanation: line.replace(/ \[1 mark\]$/, ""),
+  })),
+}));
