@@ -34,7 +34,7 @@ export default function WeekOnePage() {
               <section key={heading} className="space-y-2 rounded-xl border bg-card p-4">
                 <h3 className="font-semibold">{heading}</h3>
                 <p>{note}</p>
-                <CodeViewer code={code} language="python" />
+                <CodeViewer code={code} language="python" height={code.split("\n").length * 22 + 24} />
               </section>
             ))}
           </div>

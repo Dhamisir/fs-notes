@@ -58,14 +58,44 @@ export const lab = [
 
 df = pd.read_csv("winequality-red.csv")
 if df.shape[1] == 1:
-    df = pd.read_csv("winequality-red.csv", sep=";")`],
+    df = pd.read_csv("winequality-red.csv", sep=";")
+
+# Result: df contains the wine data.
+# Reading and assigning it displays no output.`],
   ["Preview and inspect", "A row is one observation and a column is one variable. The saved lab output has 1,599 rows and 12 columns. Use shape without parentheses. info() prints its own report, including types, non-null counts and memory usage.", `display(df.head())
+# Output excerpt (2 of 5 rows, selected columns):
+# index  fixed acidity    pH  alcohol  quality
+# 0                7.4  3.51      9.4        5
+# 1                7.8  3.20      9.8        5
+
 print(df.shape)
+# (1599, 12)
+
 print(list(df.columns))
-df.info()`],
+# ['fixed acidity', 'volatile acidity',
+#  'citric acid', 'residual sugar', 'chlorides',
+#  'free sulfur dioxide', 'total sulfur dioxide',
+#  'density', 'pH', 'sulphates', 'alcohol', 'quality']
+
+df.info()
+# Output excerpt:
+# 1599 entries, 12 columns
+# 1599 non-null values in each column
+# dtypes: float64(11), int64(1)`],
   ["Summarize and check missing values", "describe() reports count, mean, standard deviation, minimum, quartiles and maximum. In the saved output, alcohol has a mean of about 10.423 and a median of 10.2. isna() marks missing cells and sum() counts them per column. The saved wine example has zero missing values in all columns.", `summary = df.describe(include="number")
 display(summary)
-display(df.isna().sum())`],
+# Output excerpt (alcohol and quality, rounded):
+#        alcohol   quality
+# count     1599      1599
+# mean    10.423     5.636
+# 50%     10.200     6.000
+
+display(df.isna().sum())
+# Output excerpt:
+# fixed acidity    0
+# alcohol          0
+# quality          0
+# All 12 columns have 0 missing values.`],
 ];
 
 export const exercise = `import pandas as pd
