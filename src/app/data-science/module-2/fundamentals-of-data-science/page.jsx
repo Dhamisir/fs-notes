@@ -18,6 +18,7 @@ export default function FundamentalsPage() {
         { title: "Week 3", description: "Data Ethics & Privacy Considerations", href: `${path}/week-3` },
         { title: "Week 4", description: "Data Models", href: `${path}/week-4` },
         { title: "Week 5", description: "Representing Data", href: `${path}/week-5` },
+        { title: "Week 7", description: "Data Pipelines and Patterns (Part 2)", href: `${path}/week-7` },
       ]}
     />
   );
