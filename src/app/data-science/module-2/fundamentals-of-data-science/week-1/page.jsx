@@ -60,7 +60,6 @@ export default function WeekOnePage() {
           {tasks.map(([marks, task]) => <li key={task}>{task} <span className="text-sm text-muted-foreground">({marks} marks)</span></li>)}
         </ol>
       </section>
-      <a className="w-fit text-sm underline underline-offset-4" href="https://chatgpt.com/share/6b1238e2-b4ec-83e8-bbac-f592b04ed41e">Week 1 revision thread</a>
     </main>
   );
 }
