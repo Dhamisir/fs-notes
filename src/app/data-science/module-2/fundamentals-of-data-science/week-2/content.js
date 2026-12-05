@@ -1,58 +1,65 @@
+import { guides } from "./guides.js";
+
 import { lab } from "./lab.js";
 
 export { lab };
 
 const lessons = [
   ["why-quality-matters", "Why data quality matters",
-    "Garbage In, Garbage Out (GIGO) means errors in the input can produce unreliable results even when the model or calculation is correct.",
-    [["Input", "Incomplete or incorrect employee records"], ["Calculation", "The average reflects the recorded values"], ["Decision", "The result can mislead salary planning"]],
+    [
+      ["Input", "One extra zero changes the last salary.", { flow: [["Source", "50,000"], ["Mistyped value", "500,000"]] }],
+      ["Calculation", "The average reflects what was entered.", { flow: [["Correct average", "120,000 ÷ 3 = 40,000"], ["Average with the typo", "570,000 ÷ 3 = 190,000"]] }],
+      ["Decision", "The average is 150,000 too high, which can mislead salary planning."],
+    ],
     "A forecasting system receives duplicated sales. Explain how GIGO applies.",
     [["Input", "The duplicates count some sales twice."], ["Consequence", "The forecast can overstate demand and lead to excess inventory."]]],
   ["quality-dimensions", "Four dimensions of data quality",
-    "Accuracy asks whether a value matches reality. Completeness asks whether required values are present. Consistency asks whether equivalent values use the same representation. Validity asks whether a value follows an allowed format or rule.",
-    [["Accuracy vs validity", "Recorded age 30 is allowed, but it is inaccurate if the actual age is 25."], ["Completeness", "20 missing salaries out of 200 means 20 ÷ 200 × 100 = 10% missing and 90% complete."], ["Consistency", "US, USA and United States represent the same country in different ways."], ["Validity", "2024-31-13 fails the expected date format."]],
+    [
+      ["Accuracy vs validity", "Recorded age 30 is allowed, but it is inaccurate if the actual age is 25."],
+      ["Completeness", "20 missing salaries out of 200 means 180 are present.", { bars: [["Present", 90], ["Missing", 10]] }],
+      ["Consistency", "US, USA and United States represent the same country in different ways."],
+      ["Validity", "2024-31-13 fails the expected date format."],
+    ],
     "Age is stored as 30 but the employee is 25. Of 200 salaries, 20 are missing. Which checks fail and what is salary completeness?",
     [["Age", "30 can pass validity while failing accuracy."], ["Salary", "180 salaries are present, so completeness is 180 ÷ 200 × 100 = 90%."]]],
   ["missingness", "MCAR, MAR and MNAR",
-    "MCAR means missingness is independent of observed and unobserved values. MAR means it can depend on observed data, such as a recorded age. MNAR means missingness still depends on unobserved information, such as the missing salary itself.",
     [["MCAR", "A random software failure loses some survey responses."], ["MAR", "People of some recorded ages are less likely to report income."], ["MNAR", "Higher earners are less likely to report their earnings."]],
     "Salary is withheld more often by high earners even after accounting for the department. What mechanism is this?",
     [["Identify the dependency", "Missingness depends on how high the unreported salary is."], ["Classify", "This is MNAR because the unobserved value still affects reporting."]]],
   ["duplicates-and-noise", "Duplicates and noise",
-    "Duplicates arise from repeated records, such as after resubmission or migration. Noise is unwanted variation or error. Attribute noise corrupts a feature value and class noise corrupts a target label.",
     [["Duplicate", "A resubmitted row inflates counts. Verify the duplicate before removal."], ["Attribute noise", "A typo changes an employee’s age."], ["Class noise", "The wrong class label is recorded."], ["Reduce noise", "Validation, binning or smoothing can help, depending on the problem."]],
     "A migration repeats one employee row, a typo changes another employee’s age, and a training record has the wrong label. Classify each.",
     [["Repeated row", "The migration introduced a duplicate."], ["Wrong age", "Age is a feature, so this is attribute noise."], ["Wrong target", "A wrong target label is class noise."]]],
   ["bias", "Five types of bias",
-    "Bias is a systematic distortion that can make conclusions misleading.",
     [["Selection", "A survey reaches only smartphone users."], ["Confirmation", "A report includes only months that support an existing belief."], ["Historical", "Past hiring data reflects existing inequalities."], ["Measurement", "A miscalibrated monitor systematically shifts readings."], ["Survivorship", "A startup study includes only companies still operating."]],
     "A report studies only successful startups and uses a device that consistently reads high. Identify both biases.",
     [["Which cases remain?", "Including only successful startups is survivorship bias."], ["How was it measured?", "A persistent error in the device causes measurement bias."]]],
   ["outliers", "Outlier detection",
-    "Z-score measures distance from the mean in standard deviations and is most useful for roughly normal data. IQR uses quartiles and is less sensitive to skew or extreme values. Both flag candidates for investigation.",
-    [["Z-score", "(90,000 − 50,000) ÷ 10,000 = 4. Flag because |4| > 3."], ["IQR fences", "Q1 = 20 and Q3 = 40. IQR = 20 and fences = −10 and 70. Flag 80. Keep 60 inside the fences."], ["Visual checks", "A box plot flags points beyond its whiskers. A histogram shows the tail. A scatter plot can reveal isolated observations."]],
+    [
+      ["Z-score", "Flag because |4| > 3.", { flow: [["Distance from mean", "90,000 − 50,000 = 40,000"], ["Divide by spread", "40,000 ÷ 10,000 = 4"]] }],
+      ["IQR fences", "80 is outside the fences. 60 is inside.", { flow: [["IQR", "40 − 20 = 20"], ["Fence distance", "1.5 × 20 = 30"], ["Fences", "−10 and 70"]] }],
+      ["Visual checks", "Look for isolated observations. A histogram can show a tail and a box plot can show points beyond its whiskers.", { graph: { points: [[1, 2], [1, 3], [2, 2], [2, 3], [3, 8]], caption: "Illustration of an isolated point above a cluster" } }],
+    ],
     "For Q1 = 30 and Q3 = 50, calculate both IQR fences and assess 90.",
     [["Spread", "IQR = 50 − 30 = 20, so 1.5 × IQR = 30."], ["Fences", "Lower = 30 − 30 = 0. Upper = 50 + 30 = 80."], ["Decision", "90 lies above 80, so flag it for investigation."]]],
   ["missing-data-strategies", "Strategies for handling missing data",
-    "The course uses these guidelines: below 5%, consider deletion if MCAR. From 5% to 30%, consider imputation. Above 30%, investigate usefulness. The missingness mechanism and the cost of losing data also matter.",
     [["Mean or median", "Consider mean for roughly symmetric values and median when skew or extremes would pull the mean."], ["Mode", "Fill a missing category with the most frequent observed value."], ["Group median", "Observed IT salaries 50,000 and 60,000 give 55,000. HR salaries 20,000 and 30,000 give 25,000."], ["Missingness flag", "Record 1 if salary is missing and 0 otherwise before imputing."]],
     "For 500 employees with 100 missing salaries, calculate missingness and completeness. Why might you use department medians?",
     [["Missingness", "100 ÷ 500 × 100 = 20% missing. Completeness is 80%."], ["Strategy", "Consider imputation. Departments can have different salary distributions, so each median reflects its own group."], ["Keep evidence", "Create the missing-salary flag before filling values."]]],
 ];
 
-export const topics = lessons.map(([id, title, note, examples, question, solution]) => ({
-  id, title, theory: [note],
-  example: examples.map(([label, text]) => `${label} — ${text}`),
-  question, answer: solution.map(([, text]) => text),
+export const topics = lessons.map(([id, title, , question, solution]) => ({
+  id, title, question, guide: guides[id],
+  answer: solution.map(([, explanation]) => explanation),
 }));
 
-export const explorations = Object.fromEntries(lessons.map(([id, , , examples]) => [
-  id, { prompt: "Pick a case to see the reasoning.", options: examples.map(([label, text]) => ({
-    label, result: label, flow: [["Example", text]],
+export const explorations = Object.fromEntries(lessons.map(([id, , examples]) => [
+  id, { prompt: "Pick a case to see the reasoning.", options: examples.map(([label, explanation, visual]) => ({
+    label, result: label, explanation, ...visual,
   })) },
 ]));
 
-export const answerVisuals = Object.fromEntries(lessons.map(([id, , , , , solution]) => [
+export const answerVisuals = Object.fromEntries(lessons.map(([id, , , , solution]) => [
   id, { options: solution.map(([label, explanation]) => ({ label, result: label, explanation })) },
 ]));
 

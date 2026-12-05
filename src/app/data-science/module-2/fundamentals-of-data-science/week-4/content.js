@@ -1,3 +1,5 @@
+import { guides } from "./guides.js";
+
 export { lab } from "./lab.js";
 export { questions, examVisuals, exercise, tasks } from "./assessment.js";
 
@@ -5,7 +7,6 @@ const lessons = [
   {
     id: "data-model",
     title: "What is a data model?",
-    theory: ["A data model connects input variables (features) to an output variable (the target). The model can be a simple mathematical formula."],
     options: [
       { label: "House price", result: "Estimate the house price", flow: [["Inputs", "Size and rate"], ["Model", "Size × rate"], ["Output", "Estimated price"]], explanation: "In this simplified example, 1,000 sq ft × ₹5,000 per sq ft = ₹50,00,000." },
       { label: "Disease progression", result: "Predict disease progression", flow: [["Inputs", "Age, BMI and blood pressure"], ["Model", "Prediction rule"], ["Output", "Predicted progression"]] },
@@ -16,7 +17,6 @@ const lessons = [
   {
     id: "features-and-target",
     title: "Features, target, and dataset shape",
-    theory: ["Features are the independent variables used as inputs. The target is the dependent variable you want to predict. Each row represents one sample. X has a column for each feature and y has one target value per sample. The prediction goal determines the target column."],
     options: [
       { label: "Predict progression", result: "Full dataset (4, 4) · X (4, 3) · y (4,)", matrices: [{ label: "X · Age, BMI, blood pressure", rows: [[59, 25.3, 101], [48, 31.2, 94], [72, 22.8, 118], [61, 29.6, 109]] }, { label: "y · Progression", rows: [[206], [70], [141], [135]] }], explanation: "The table displays y vertically for comparison. As a one-dimensional array it has shape (4,)." },
       { label: "Predict blood pressure", result: "Blood pressure becomes y", flow: [["Prediction goal", "Blood pressure"], ["X", "Three remaining columns in this example"], ["y", "Four blood pressure values"]] },
@@ -27,7 +27,6 @@ const lessons = [
   {
     id: "covariance",
     title: "Covariance",
-    theory: ["Covariance measures how two variables move together. Its sign describes direction. Its size depends on the units, so comparing covariance values across variable pairs can be misleading."],
     options: [
       { label: "Positive", result: "Experience ↑ · Salary ↑", flow: [["Year 1", "₹20,000"], ["Year 2", "₹30,000"], ["Year 3", "₹40,000"]], explanation: "As experience rises, salary rises in this example." },
       { label: "Negative", result: "Price ↑ · Demand ↓", flow: [["Price 100", "Demand 500"], ["Price 200", "Demand 300"], ["Price 300", "Demand 100"]] },
@@ -40,8 +39,6 @@ const lessons = [
   {
     id: "correlation",
     title: "Correlation and its formula",
-    theory: ["Pearson correlation standardises covariance. It measures the strength and direction of a linear relationship on a unitless scale from −1 to +1. σₓ and σᵧ are the standard deviations of the two variables."],
-    formula: "r = Cov(X, Y) ÷ (σₓ × σᵧ)",
     options: [
       { label: "Work through the formula", result: "r = +0.50", flow: [["Covariance", "20"], ["Multiply the deviations", "5 × 8 = 40"], ["Divide", "20 ÷ 40 = 0.50"]], explanation: "The positive sign means that the variables tend to move in the same direction." },
       { label: "Compare with covariance", result: "Correlation has a fixed, unitless scale", flow: [["Covariance", "Direction · affected by units"], ["Correlation", "Direction and strength · −1 to +1"]] },
@@ -52,7 +49,6 @@ const lessons = [
   {
     id: "interpreting-correlation",
     title: "Interpreting correlation coefficients",
-    theory: ["The sign gives direction and the absolute value gives linear strength. Values of ±1 describe a perfect linear relationship and zero indicates no linear relationship. A nonlinear pattern can still have zero Pearson correlation. Labels like strong and weak are illustrative."],
     options: [
       { label: "Positive values", result: "+1 perfect · +0.90 strong · +0.30 weak", graph: { points: [[1, 2], [2, 4], [3, 6]], caption: "Simplified example of perfect positive correlation" } },
       { label: "Negative values", result: "−1 perfect · −0.90 strong · −0.30 weak", graph: { points: [[1, 6], [2, 4], [3, 2]], caption: "Simplified example of perfect negative correlation" } },
@@ -65,7 +61,6 @@ const lessons = [
   {
     id: "correlation-and-causation",
     title: "Correlation and causation",
-    theory: ["Correlation describes an association. Causation means one variable produces a change in another. A third variable can explain why two observations rise together."],
     options: [
       { label: "Ice cream sales", result: "Hot weather is the shared factor", flow: [["Hot weather", "More people want to cool down"], ["Ice cream", "Sales can increase"]] },
       { label: "Drowning incidents", result: "The same weather affects swimming", flow: [["Hot weather", "More people go swimming"], ["Greater exposure", "Drowning incidents can increase"]] },
@@ -76,7 +71,6 @@ const lessons = [
   {
     id: "multicollinearity",
     title: "Multicollinearity",
-    theory: ["Multicollinearity occurs when input features are strongly linearly related. Overlapping information makes individual effects hard to separate and can make regression coefficients unstable. Redundant inputs can add complexity with little predictive benefit."],
     options: [
       { label: "Feature and feature", result: "Same house size in two units", flow: [["Size in square feet", "1,000 · 1,500 · 2,000"], ["Size in square metres", "92.9 · 139.4 · 185.8"]], explanation: "The course also finds r = 0.90 between s1 (cholesterol) and s2 (LDL)." },
       { label: "Feature and target", result: "Possible predictive association", flow: [["Feature", "House size"], ["Target", "House price"]], explanation: "To diagnose multicollinearity, compare inputs with other inputs." },
@@ -87,8 +81,6 @@ const lessons = [
   {
     id: "vif",
     title: "Variance Inflation Factor (VIF)",
-    theory: ["VIF measures how well the other inputs collectively explain a chosen feature. Predict that feature from the remaining features to obtain R². The course uses VIF = 1 for no linear association, up to 5 as generally acceptable, above 5 as worth investigating, and above 10 as severe."],
-    formula: "VIF = 1 ÷ (1 − R²)",
     options: [
       { label: "R² = 0.50", result: "VIF = 2 · generally acceptable", flow: [["Subtract", "1 − 0.50 = 0.50"], ["Take the reciprocal", "1 ÷ 0.50 = 2"]] },
       { label: "R² = 0.90", result: "VIF = 10 · investigate", flow: [["Subtract", "1 − 0.90 = 0.10"], ["Take the reciprocal", "1 ÷ 0.10 = 10"]], explanation: "This is at the upper threshold. The course labels values above 10 severe." },
@@ -100,7 +92,6 @@ const lessons = [
   {
     id: "importance-and-redundancy",
     title: "Feature importance and redundancy",
-    theory: ["Feature importance measures how much a feature contributes according to a fitted model. Redundancy measures overlap in the information available from the inputs. A useful feature can be redundant if another column already contains much of the same information."],
     options: [
       { label: "Random Forest ranking", result: "BMI and s5 rank highest in this example", bars: [["BMI", 32], ["s5", 28], ["BP", 9], ["s6", 7], ["Age", 4], ["Sex", 3]], explanation: "These are selected importance scores from the course example, shown as percentages." },
       { label: "Check for redundancy", result: "Removing s2 barely changed R² in the course example", flow: [["Original inputs", "s1 and s2 included"], ["Remove s2", "s1 still holds overlapping information"], ["Compare R²", "Little change in the example"]] },
@@ -110,12 +101,9 @@ const lessons = [
   },
 ];
 
-export const topics = lessons.map(({ id, title, theory, formula, question, options, solution }) => ({
-  id, title, theory, formula, question,
-  example: options.map(({ result, flow, explanation }) =>
-    [flow?.map(([label, value]) => `${label} — ${value}`).join(" → "), result, explanation].filter(Boolean).join(". ")
-  ),
-  answer: solution.map(([, text]) => text),
+export const topics = lessons.map(({ id, title, question, solution }) => ({
+  id, title, question, guide: guides[id],
+  answer: solution.map(([, explanation]) => explanation),
 }));
 
 export const explorations = Object.fromEntries(lessons.map(({ id, options }) => [

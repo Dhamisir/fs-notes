@@ -1,23 +1,30 @@
+import { guides } from "./guides.js";
+
 const theory = [
-  ["data-to-decisions", "Data to decisions", "Data are raw observations. Information organizes them to show what happened. Insight identifies a pattern or explains what it means. A decision acts on that insight.", [
-    ["Data", "Individual purchase records"], ["Information", "Shoppers aged 20–30 bought 500 pairs of shoes"], ["Insight", "Sports shoes were the most popular type in that group"], ["Decision", "Increase sports shoe inventory"],
+  ["data-to-decisions", "Data to decisions", [
+    ["Data", "Each receipt records one purchase."],
+    ["Information", "Shoppers aged 20–30 bought 500 pairs of shoes.", { flow: [["Group the receipts", "Age and shoe type"], ["Add the quantities", "300 + 120 + 80 = 500"]] }],
+    ["Insight", "Sports shoes were the most popular type in that group.", { bars: [["Sports", 60], ["Casual", 24], ["Formal", 16]] }],
+    ["Decision", "The shop could increase sports shoe inventory for this customer group."],
   ]],
-  ["structured-and-unstructured", "Structured and unstructured data", "Structured data follows a predefined schema. Images, audio and free-form text do not follow a fixed tabular schema. A structured record can still contain an unstructured field.", [
-    ["Structured", "A sales table has defined fields for product, price and date"], ["Unstructured", "A product photo stores pixels rather than named sales fields"], ["Together", "An order row can include a free-form customer comment"],
+  ["structured-and-unstructured", "Structured and unstructured data", [
+    ["Structured", "A sales table has defined fields for product, price, and date."],
+    ["Unstructured", "A product photo stores pixels rather than named sales fields."],
+    ["Together", "The record’s schema can identify which order the attachment belongs to.", { flow: [["Order record", "Product ID, price, date"], ["Attached content", "Free-form customer message"]] }],
   ]],
-  ["variable-types", "Variable types", "Quantities can be discrete counts or continuous measurements. Categories can be nominal or ordinal. Identify time series by the order of observations and text by its free-form content.", [
+  ["variable-types", "Variable types", [
     ["Discrete", "Number of students, a count"], ["Continuous", "Height in centimeters, a measurement"], ["Nominal", "Country, an unordered category"], ["Ordinal", "Low, medium, high, ordered categories"], ["Time series", "Hourly temperatures, where observation order matters"], ["Text", "Free-form reviews or messages"],
   ]],
-  ["applications", "Real-world applications", "The type and quality of the available data shape what decisions you can make.", [
+  ["applications", "Real-world applications", [
     ["Retail", "Customer segmentation, demand forecasting and recommendations"], ["Finance", "Fraud detection, credit scoring, algorithmic trading and risk modelling"], ["Healthcare", "Predicting readmissions, analyzing medical images and clinical trials, and drug discovery"],
   ]],
-  ["metadata-and-semantics", "Metadata and variable semantics", "Metadata describes the dataset. Semantics explains what the fields and values mean. Two integer columns can have very different meanings.", [
+  ["metadata-and-semantics", "Metadata and variable semantics", [
     ["Metadata", "Rating is an integer field with allowed values from 1 to 5"], ["Semantics", "A rating of 5 means the customer was very satisfied"], ["Compare", "An integer customer ID identifies a person and has no rating order"],
   ]],
-  ["storage-formats", "Spreadsheets, CSV and databases", "Choose the storage format based on how the data will be edited, exchanged or queried.", [
+  ["storage-formats", "Spreadsheets, CSV and databases", [
     ["Spreadsheet", "Review small tables, use formulas and make quick edits"], ["CSV", "Exchange a flat table as plain text. CSV itself has no fixed row limit"], ["Relational database", "Enforce schema and relationships and use SQL for filtering, joins and aggregations"],
   ]],
-  ["data-quality", "Data quality and key takeaways", "Inspect structure, meaning and quality before drawing conclusions. Garbage In, Garbage Out (GIGO) means unreliable input can produce unreliable output even when the analysis works correctly.", [
+  ["data-quality", "Data quality and key takeaways", [
     ["Missing value", "A record has no age"], ["Outlier", "An extreme salary merits investigation"], ["Duplicate", "The same transaction appears twice"], ["Inconsistency", "One city is recorded under two spellings"], ["Bias", "A sample excludes an important group"],
   ]],
 ];
@@ -147,16 +154,15 @@ const checks = [
      ["Connect to GIGO", "A correct calculation can still produce a poor decision if the input data has these problems."]]],
 ];
 
-export const topics = theory.map(([id, title, note, examples], index) => ({
-  id, title, theory: [note],
-  example: examples.map(([label, explanation]) => `${label} — ${explanation}.`),
+export const topics = theory.map(([id, title], index) => ({
+  id, title, guide: guides[id],
   question: checks[index][0],
   answer: checks[index][1].map(([, explanation]) => explanation),
 }));
 
-export const explorations = Object.fromEntries(theory.map(([id,,, examples]) => [
-  id, { prompt: "Select an example to see how the concept applies.", options: examples.map(([label, example]) => ({
-    label, result: label, flow: [["Example", example]],
+export const explorations = Object.fromEntries(theory.map(([id, , examples]) => [
+  id, { prompt: "Select an example to see how the concept applies.", options: examples.map(([label, explanation, visual]) => ({
+    label, result: label, explanation, ...visual,
   })) },
 ]));
 
