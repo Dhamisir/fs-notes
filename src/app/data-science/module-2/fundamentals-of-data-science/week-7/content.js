@@ -1,3 +1,5 @@
+import { guides } from "./guides.js";
+
 export { lab } from "./lab.js";
 export { questions, examVisuals, tasks } from "./assessment.js";
 
@@ -5,7 +7,6 @@ const lessons = [
   {
     id: "data-pipelines",
     title: "Data pipelines and their importance",
-    theory: ["A data pipeline runs data-processing steps automatically in a defined order. Defining the workflow once makes it easier to reuse, share, and apply consistently across datasets. Fitting after the train/test split also helps prevent leakage."],
     options: [
       { label: "Follow a churn record", result: "Raw customer data becomes a churn prediction", flow: [["Raw data", "Customer details"], ["Prepare", "Fill missing entries, encode, and scale"], ["Predict", "Use the trained model"]] },
       { label: "Repeat the workflow", result: "The same sequence runs on each new batch", flow: [["Manual workflow", "Repeat steps and risk missing one"], ["Pipeline", "Reuse the defined order and transformations"]] },
@@ -16,7 +17,6 @@ const lessons = [
   {
     id: "sklearn-pipeline",
     title: "Scikit-learn Pipeline and data leakage",
-    theory: ["Pipeline chains named steps. fit() learns parameters, transform() applies learned preprocessing, and fit_transform() learns and transforms together. A fitted pipeline ending in a classifier exposes predict(). Split before fitting so test data cannot influence the learned transformations."],
     options: [
       { label: "Follow the pipeline", result: "Each step passes its output to the next", flow: [["Step 1", "SimpleImputer"], ["Step 2", "StandardScaler"], ["Step 3", "LogisticRegression"]] },
       { label: "Train safely", result: "The scaler learns from training data only", flow: [["Split", "Training and test sets"], ["Fit", "Learn imputation, scaling, and the model from training"], ["Predict", "Use the fitted pipeline on test rows"]] },
@@ -28,7 +28,6 @@ const lessons = [
   {
     id: "modular-thinking",
     title: "Modular thinking",
-    theory: ["Give each block one responsibility. The imputer handles missing values, the scaler prepares numeric values, the encoder handles categories, and the model makes predictions. A local change is easier to test, debug, and maintain."],
     options: [
       { label: "Change the imputer", result: "Replace median imputation with mean imputation in one step", flow: [["Edit", "Imputer strategy"], ["Reuse", "Scaler, encoder, and model definitions"], ["Train", "Refit the updated pipeline"]] },
       { label: "Find a preprocessing bug", result: "Inspect the block that owns the operation", flow: [["Missing values", "Inspect the imputer"], ["Categories", "Inspect the encoder"]] },
@@ -39,7 +38,6 @@ const lessons = [
   {
     id: "feature-types",
     title: "Handling numerical and categorical features",
-    theory: ["The subscription dataset uses Age and Monthly Spend as numerical inputs, City and Plan Type as categorical inputs, and Churned as the target. The target is 0 if the customer stayed and 1 if they left."],
     options: [
       { label: "Numerical branch", result: "Age and Monthly Spend", flow: [["Missing value", "Monthly Spend is blank"], ["Fill", "Training median"], ["Scale", "StandardScaler"]] },
       { label: "Categorical branch", result: "City and Plan Type", flow: [["Missing label", "Fill with the most frequent training value"], ["Encode", "OneHotEncoder turns categories into indicator columns"]] },
@@ -51,7 +49,6 @@ const lessons = [
   {
     id: "column-transformer",
     title: "ColumnTransformer",
-    theory: ["ColumnTransformer applies a transformer to each selected column group and combines the results. A Pipeline controls the order of steps within each branch and can then pass the joined features to a model."],
     options: [
       { label: "Route columns", result: "Each group receives suitable preprocessing", flow: [["Numbers", "Median imputer → scaler"], ["Categories", "Most frequent imputer → one-hot encoder"]] },
       { label: "Combine features", result: "LogisticRegression receives one feature matrix", flow: [["Group outputs", "Scaled numbers and indicator columns"], ["ColumnTransformer", "Concatenate the groups"], ["Pipeline", "Pass combined features to the classifier"]] },
@@ -62,7 +59,6 @@ const lessons = [
   {
     id: "reuse-and-save",
     title: "Reusing and saving pipelines",
-    theory: ["A fitted pipeline applies the same preprocessing to new data, which helps prevent training-serving mismatch. Save cleaned datasets to avoid repeated cleaning, transformed features for faster experiments, and fitted pipelines when you need the learned preprocessing and trained model together."],
     options: [
       { label: "Predict for new customers", result: "pipeline.predict(new_customers)", flow: [["New rows", "Raw fields, including a missing Age"], ["Preprocess", "Use learned imputation, scaling, and encoding"], ["Output", "Churn predictions"]] },
       { label: "Save and reload", result: "Joblib preserves the fitted object", flow: [["Save", "joblib.dump(pipeline, path)"], ["Load", "joblib.load(path)"], ["Predict", "Pass raw rows to the loaded model"]] },
@@ -74,7 +70,6 @@ const lessons = [
   {
     id: "reproducibility",
     title: "Reproducibility and documentation",
-    theory: ["A pipeline makes the same ordered steps easy to repeat and share. Reproducibility means obtaining consistent results under the same conditions. Document what changed, why the choice was made, and when it happened so teammates can trace and debug the workflow."],
     options: [
       { label: "What", result: "Record the transformation", flow: [["Example", "Median imputation followed by scaling for numerical columns"]] },
       { label: "Why", result: "Record the reason for the choice", flow: [["Example", "Handle missing spend and prepare numeric inputs for the model"]] },
@@ -85,9 +80,8 @@ const lessons = [
   },
 ];
 
-export const topics = lessons.map(({ id, title, theory, options, question, solution }) => ({
-  id, title, theory, question,
-  example: options.map(({ flow, result }) => `${flow.map(([label, value]) => `${label} — ${value}`).join(" → ")}. ${result}.`),
+export const topics = lessons.map(({ id, title, question, solution }) => ({
+  id, title, question, guide: guides[id],
   answer: solution.map(([, explanation]) => explanation),
 }));
 

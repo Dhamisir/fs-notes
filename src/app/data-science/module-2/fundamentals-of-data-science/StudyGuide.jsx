@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { FormulaBlock } from "@/components/notes/FormulaBlock";
 import { LessonExplorer } from "../linear-algebra/LessonExplorer";
+import { GuidedTopic } from "./GuidedTopic";
 
 const activities = [
   { id: "theory-test", title: "Theory assessment", detail: "20 marks" },
@@ -162,19 +163,23 @@ export function StudyGuide({ weekLabel, topics, explorations, answerVisuals, the
 
         {topic ? (
           <>
-            <LessonExplorer exploration={explorations[selected]} />
+            {topic.guide ? <GuidedTopic guide={topic.guide} exploration={explorations[selected]} /> : <LessonExplorer exploration={explorations[selected]} />}
             <section className="space-y-3 rounded-2xl border bg-card p-4 sm:p-6">
-              <h3 className="text-lg font-semibold">Exam notes</h3>
-              {topic.theory.map((note) => <p key={note} className="leading-relaxed">{note}</p>)}
-              {topic.formula && <FormulaBlock formula={topic.formula} />}
-              <details className="border-t pt-3">
-                <summary className="cursor-pointer text-sm font-semibold">Show the worked example</summary>
-                <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
-                  {topic.example.map((line) => <li key={line}>{line}</li>)}
-                </ol>
-              </details>
-              <div className="space-y-3 border-t pt-4">
-                <h3 className="text-lg font-semibold">Topic check</h3>
+              {!topic.guide && (
+                <>
+                  <h3 className="text-lg font-semibold">Exam notes</h3>
+                  {topic.theory.map((note) => <p key={note} className="leading-relaxed">{note}</p>)}
+                  {topic.formula && <FormulaBlock formula={topic.formula} />}
+                  <details className="border-t pt-3">
+                    <summary className="cursor-pointer text-sm font-semibold">Show the worked example</summary>
+                    <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
+                      {topic.example.map((line) => <li key={line}>{line}</li>)}
+                    </ol>
+                  </details>
+                </>
+              )}
+              <div className={topic.guide ? "space-y-3" : "space-y-3 border-t pt-4"}>
+                <h3 className="text-lg font-semibold">{topic.guide ? "Explain it in your own words" : "Topic check"}</h3>
                 <p id="topic-question">{topic.question}</p>
                 {attempt || isComplete ? (
                   <div className="space-y-4">
