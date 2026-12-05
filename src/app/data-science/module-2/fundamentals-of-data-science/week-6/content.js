@@ -1,3 +1,5 @@
+import { guides } from "./guides.js";
+
 export { lab } from "./lab.js";
 export { questions, examVisuals, exercise, tasks } from "./assessment.js";
 
@@ -5,7 +7,6 @@ const lessons = [
   {
     id: "data-science-lifecycle",
     title: "Data science lifecycle",
-    theory: ["The lifecycle is a repeatable workflow that turns raw data into insights. Defined stages make the analysis easier to reproduce and share, help teams catch skipped steps, and leave a record of decisions."],
     options: [
       { label: "Follow a sales project", result: "From order records to an explanation of sales trends", flow: [["Start", "Gather order records"], ["Work", "Prepare and compare sales"], ["Finish", "Share the insight and how it was reached"]] },
       { label: "Hand it to a teammate", result: "A predictable workflow is easier to repeat", flow: [["Notebook", "Stages and decisions recorded"], ["Teammate", "Reruns the analysis on the same inputs"]] },
@@ -16,7 +17,6 @@ const lessons = [
   {
     id: "core-workflow",
     title: "Collect, clean, transform, analyse, visualise",
-    theory: ["Check the source, update frequency, and column meanings when collecting data. Fix quality problems during cleaning because unreliable inputs can produce unreliable results. Transformation prepares the data. Analysis answers questions, and visualisation communicates the findings."],
     options: [
       { label: "Collect", result: "Gather the sources that answer the sales question", flow: [["Sources", "Databases, CSV/Excel, APIs, logs, sensors"], ["Example", "Combine database orders with monthly reports"]] },
       { label: "Clean", result: "Correct issues before trusting the results", flow: [["Inspect", "Missing prices, duplicate orders, invalid ages, mixed date formats"], ["Fix", "Remove confirmed duplicates and handle invalid or missing entries"]] },
@@ -30,7 +30,6 @@ const lessons = [
   {
     id: "business-question",
     title: "From business question to analysis",
-    theory: ["Start by turning the business question into choices about data, time range, metrics, and comparisons. Check that those choices can produce an insight relevant to the original question."],
     options: [
       { label: "Choose the data", result: "Why are sales dropping?", flow: [["Data", "Orders, customers, and revenue"], ["Period", "Last six months"]] },
       { label: "Choose the comparison", result: "Check whether sales fell because of fewer orders or lower revenue per order", flow: [["Metrics", "Revenue and order count"], ["Compare", "This month and the previous month"]] },
@@ -41,7 +40,6 @@ const lessons = [
   {
     id: "reproducibility",
     title: "Reproducibility",
-    theory: ["An analysis is reproducible when another person can rerun it under the same conditions and regenerate the results. Use an ordered notebook, clear code and Markdown, consistent file organisation, and change history."],
     options: [
       { label: "Match conditions", result: "Same data and environment", flow: [["Find the files", "Use documented paths"], ["Match setup", "Use the same environment and inputs"]] },
       { label: "Rerun the notebook", result: "The second run regenerates the same analysis", flow: [["Run", "Execute cells from top to bottom"], ["Verify", "Compare the resulting figures and metrics"]] },
@@ -52,7 +50,6 @@ const lessons = [
   {
     id: "notebook-habits",
     title: "Good notebook and script habits",
-    theory: ["Use descriptive headings, comments where they help, and a Markdown explanation for assumptions. Put data preparation before model training and keep separate sections for the lifecycle stages."],
     options: [
       { label: "Order the cells", result: "Make each dependency easy to follow", flow: [["Setup", "Imports and data"], ["Preparation", "Inspect, clean and transform"], ["Model", "Train and evaluate"]] },
       { label: "Document a decision", result: "A teammate can understand why the code runs this way", flow: [["Assumption", "A duplicated row represents the same order after checking"], ["Record", "Explain why it was removed and where"]] },
@@ -63,7 +60,6 @@ const lessons = [
   {
     id: "iterative-lifecycle",
     title: "The iterative lifecycle",
-    theory: ["The lifecycle allows you to revisit an earlier stage, correct or improve it, and rerun the steps that depend on it."],
     options: [
       { label: "Find invalid ages", result: "Return to cleaning", flow: [["During analysis", "Find incorrect ages"], ["Clean", "Validate and correct the values"], ["Reanalyse", "Regenerate affected results"]] },
       { label: "Need a new feature", result: "Return to transformation", flow: [["Visualise", "Spot a missing comparison"], ["Transform", "Create the needed feature"], ["Reanalyse", "Update the findings"]] },
@@ -75,7 +71,6 @@ const lessons = [
   {
     id: "notebook-structure",
     title: "The purchase prediction notebook",
-    theory: ["Define the problem and the inputs before loading data. Run sanity checks and exploratory data analysis (EDA), then clean and engineer features. Separate training data from test data, fit Logistic Regression, evaluate, and summarise the findings and next steps."],
     options: [
       { label: "Define and inspect", result: "Predict whether the visitor purchased", flow: [["Features", "Age, time on site, pages viewed, traffic source, and device"], ["Target", "Purchased: 1 or 0"], ["Inspect", "Shape, data types, missing values and EDA"]] },
       { label: "Prepare and split", result: "Prepare inputs and hold out test rows", flow: [["Clean", "Handle data quality issues"], ["Transform", "Create features and encode categories"], ["Split", "Reserve rows for evaluation"]] },
@@ -86,9 +81,8 @@ const lessons = [
   },
 ];
 
-export const topics = lessons.map(({ id, title, theory, options, question, solution }) => ({
-  id, title, theory, question,
-  example: options.map(({ flow, result }) => `${flow.map(([label, value]) => `${label} — ${value}`).join(" → ")}. ${result}.`),
+export const topics = lessons.map(({ id, title, question, solution }) => ({
+  id, title, question, guide: guides[id],
   answer: solution.map(([, explanation]) => explanation),
 }));
 
