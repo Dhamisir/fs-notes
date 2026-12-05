@@ -19,6 +19,11 @@ export default function ModuleTwoPage() {
           description: "Weekly notes and exam practice",
           href: "/data-science/module-2/linear-algebra",
         },
+        {
+          title: "Fundamentals of Data Science",
+          description: "Weekly theory, Pandas labs, and exam practice",
+          href: "/data-science/module-2/fundamentals-of-data-science",
+        },
       ]}
     />
   );
