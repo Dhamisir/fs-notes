@@ -3,7 +3,7 @@ import { PracticeQuestion } from "@/components/notes/PracticeQuestion";
 import { LessonExplorer } from "../linear-algebra/LessonExplorer";
 
 export function GuidedTopic({ guide, exploration }) {
-  const { opening, definition, comparison, calculation, worked, takeaway, mistake, practice } = guide;
+  const { opening, definition, comparison, formula, calculation, worked, takeaway, mistake, practice } = guide;
 
   return (
     <>
@@ -33,6 +33,7 @@ export function GuidedTopic({ guide, exploration }) {
 
       <section className="space-y-4 rounded-2xl border bg-card p-4 sm:p-6">
         <h3 className="text-lg font-semibold">{worked.title}</h3>
+        {formula && <FormulaBlock {...formula} />}
         {calculation && (
           <FormulaBlock
             label={calculation.label}
